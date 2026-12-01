@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-ink: #0f172a;
+  --color-body: #334155;
+  --color-muted: #475569;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-pressed: #1e40af;
+  --color-accent-soft: #eaf2ff;
+  --color-accent-ink: #1e40af;
+  --color-line: #d6e6ff;
+  --color-line-strong: #bbd7ff;
+  --color-paper: #ffffff;
+  --color-mist: #f3f8ff;
+
+  --radius-chip: 8px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+
+  --shadow-card: 0 1px 0 rgba(37, 99, 235, 0.05), 0 2px 6px rgba(15, 23, 42, 0.04), 0 14px 32px -12px rgba(37, 99, 235, 0.18);
+  --shadow-lift: 0 1px 0 rgba(37, 99, 235, 0.05), 0 2px 6px rgba(15, 23, 42, 0.05), 0 24px 48px -16px rgba(37, 99, 235, 0.28);
+  --shadow-pop: 0 2px 4px rgba(15, 23, 42, 0.06), 0 18px 40px -8px rgba(15, 23, 42, 0.22);
+
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-flow: flow 1.4s linear infinite;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  background: #ffffff;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--color-body);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Blueprint backdrop: gradient + 40px grid (CSS only). Content never sits on it directly. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(187, 215, 255, 0.42) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(to bottom, rgba(187, 215, 255, 0.42) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(180deg, #e8f2ff 0%, #ffffff 100%);
+}
+
+/* Faint blurred pale-blue dots at the grid intersections. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(147, 197, 253, 0.6) 0, rgba(147, 197, 253, 0) 7px) 20px 20px / 40px 40px;
+  filter: blur(1.5px);
+  opacity: 0.55;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  font-variation-settings: "opsz" 96, "SOFT" 50;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.55);
+  outline-offset: 2px;
+}
+
+::selection { background: #bfdbfe; color: #0f172a; }
+
+/* <main> is only focused programmatically (after the welcome); it is not an interactive control. */
+main:focus, main:focus-visible { outline: none; }
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* Dotted underline for every hint-bearing term. */
+.term {
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: currentColor;
+  border-radius: 4px;
+}
+.term:hover, .term[data-open="true"] { background: rgba(37, 99, 235, 0.08); }
+
+.skeleton {
+  background: linear-gradient(90deg, #e8f2ff 25%, #f6faff 45%, #e8f2ff 65%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+  border-radius: 12px;
+}
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes flow { to { stroke-dashoffset: -28; } }
+@keyframes ripple { from { transform: scale(0); opacity: 0.35; } to { transform: scale(1); opacity: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.edge-flow { stroke-dasharray: 6 8; animation: var(--animate-flow); }
+
+/* Same blueprint backdrop for the full-screen welcome overlay. */
+.blueprint-surface {
+  background:
+    linear-gradient(to right, rgba(187, 215, 255, 0.42) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(to bottom, rgba(187, 215, 255, 0.42) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(180deg, #e8f2ff 0%, #ffffff 100%);
+}
+.blueprint-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(147, 197, 253, 0.6) 0, rgba(147, 197, 253, 0) 7px) 20px 20px / 40px 40px;
+  filter: blur(1.5px);
+  opacity: 0.55;
+}
+@keyframes scan { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(520px); opacity: 0; } }
+.scan-line { animation: scan 5.5s ease-in-out infinite; }
+@keyframes float-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes glow-pulse { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.18); } }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #bbd7ff transparent; }
+
+/* ---------- KaTeX "writing" reveal (Methods page) ---------- */
+@property --reveal { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+.fx { font-size: clamp(1.1rem, 2.4vw, 1.75rem); }
+.fx [class*="fx-"] {
+  display: inline-block;
+  --reveal: 0%;
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--reveal) - 12%), transparent var(--reveal));
+  mask-image: linear-gradient(90deg, #000 calc(var(--reveal) - 12%), transparent var(--reveal));
+  transition: --reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  transition-delay: var(--delay, 0s);
+}
+.fx[data-play="true"] [class*="fx-"] { --reveal: 112%; opacity: 1; }
+.fx[data-static="true"] [class*="fx-"] { --reveal: 112%; opacity: 1; transition: none; }
+.fx .frac-line { opacity: 0; transition: opacity 0.5s ease 0.5s; }
+.fx[data-play="true"] .frac-line, .fx[data-static="true"] .frac-line { opacity: 1; }
+
+/* Range sliders (Sensitivity page). */
+.range { -webkit-appearance: none; appearance: none; height: 28px; width: 100%; background: transparent; cursor: pointer; }
+.range::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--fill, #2563eb) var(--pct, 50%), #dbe8ff var(--pct, 50%)); }
+.range::-moz-range-track { height: 8px; border-radius: 999px; background: #dbe8ff; }
+.range::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--fill, #2563eb); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; height: 24px; width: 24px; margin-top: -8px; border-radius: 50%; background: #fff; border: 3px solid var(--fill, #2563eb); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3); transition: transform 0.15s; }
+.range::-moz-range-thumb { height: 18px; width: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--fill, #2563eb); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3); }
+.range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.range:focus-visible { outline: 3px solid rgba(37, 99, 235, 0.55); outline-offset: 4px; border-radius: 12px; }
+.fx-post { color: #4f46e5; --delay: 0s; }
+.fx-prior { color: #2563eb; --delay: 0.6s; }
+.fx-like { color: #0d9488; --delay: 1.2s; }
+.fx-evidence { color: #475569; --delay: 1.8s; }
+.fx-joint { color: #4f46e5; --delay: 0s; }
+.fx-cpt { color: #d97706; --delay: 0.7s; }
+.fx-product { color: #0d9488; --delay: 1.3s; }
+.fx-alpha { color: #475569; --delay: 0.8s; }
+.fx-hidden { color: #7c3aed; --delay: 1.3s; }
+.fx-bnjoint { color: #2563eb; --delay: 1.8s; }
+
+.katex { font-size: 1.05em; }
+.katex-display { margin: 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+  .edge-flow { animation: none; }
+  .fx .fx-part { --reveal: 112%; opacity: 1; }
+}
+
+/* Welcome is shown once per session: hide it before first paint when already seen. */
+html[data-welcome="seen"] .welcome-root { display: none !important; }

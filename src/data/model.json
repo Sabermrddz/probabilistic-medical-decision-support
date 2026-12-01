@@ -1,0 +1,2697 @@
+{
+ "version": "1.0.0",
+ "description": "Priors, 11x21 likelihoods, risk multipliers and joint-CPT interactions for MediBayes.",
+ "sources": {
+  "cdc-flu": {
+   "label": "Influenza signs and symptoms",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/flu/signs-symptoms/index.html"
+  },
+  "cdc-flu-burden": {
+   "label": "Estimated influenza burden in the United States",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/flu-burden/"
+  },
+  "cdc-flu-ve": {
+   "label": "How well flu vaccines work",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/flu-vaccines-work/"
+  },
+  "cdc-covid": {
+   "label": "COVID-19 symptoms",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/covid/signs-symptoms/index.html"
+  },
+  "who-covid": {
+   "label": "COVID-19 clinical features",
+   "publisher": "WHO",
+   "url": "https://www.who.int/health-topics/coronavirus"
+  },
+  "cdc-cold": {
+   "label": "About the common cold",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/common-cold/"
+  },
+  "aaaai-rhinitis": {
+   "label": "Rhinitis (hay fever) overview",
+   "publisher": "AAAAI",
+   "url": "https://www.aaaai.org/conditions-treatments/allergies/rhinitis"
+  },
+  "cdc-nhis": {
+   "label": "National Health Interview Survey (hay fever, smoking, general prevalence)",
+   "publisher": "CDC / NCHS",
+   "url": "https://www.cdc.gov/nchs/nhis/"
+  },
+  "idsa-gas": {
+   "label": "Clinical practice guideline for group A streptococcal pharyngitis",
+   "publisher": "IDSA",
+   "url": "https://www.idsociety.org/practice-guideline/streptococcal-pharyngitis/"
+  },
+  "cdc-bronchitis": {
+   "label": "Bronchitis (chest cold)",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/antibiotic-use/community/for-patients/common-illnesses/bronchitis.html"
+  },
+  "ats-idsa-cap": {
+   "label": "Diagnosis and treatment of adults with community-acquired pneumonia",
+   "publisher": "ATS / IDSA",
+   "url": "https://www.atsjournals.org/doi/10.1164/rccm.201908-1581ST"
+  },
+  "cdc-pneumonia": {
+   "label": "Pneumonia risk factors",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/pneumonia/"
+  },
+  "cdc-norovirus": {
+   "label": "Norovirus: symptoms and burden",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/norovirus/"
+  },
+  "ichd-3": {
+   "label": "International Classification of Headache Disorders, 3rd edition",
+   "publisher": "IHS",
+   "url": "https://ichd-3.org/"
+  },
+  "cdc-diabetes": {
+   "label": "Diabetes symptoms and risk factors",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/diabetes/"
+  },
+  "cdc-smoking": {
+   "label": "Cigarette smoking among adults",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/tobacco/"
+  },
+  "cdc-fluvaxview": {
+   "label": "Influenza vaccination coverage",
+   "publisher": "CDC",
+   "url": "https://www.cdc.gov/fluvaxview/"
+  },
+  "census": {
+   "label": "Age and sex composition of the population",
+   "publisher": "US Census Bureau",
+   "url": "https://www.census.gov/topics/population/age-and-sex.html"
+  },
+  "cdc-nhanes": {
+   "label": "Adult obesity facts (BMI distribution)",
+   "publisher": "CDC / NCHS",
+   "url": "https://www.cdc.gov/obesity/data/adult.html"
+  },
+  "calendar": {
+   "label": "Four equal seasons",
+   "publisher": "Calendar",
+   "url": "https://www.timeanddate.com/calendar/aboutseasons.html"
+  },
+  "expert-estimate": {
+   "label": "Working estimate pending a local data source",
+   "publisher": "MediBayes",
+   "url": null
+  }
+ },
+ "priors": {
+  "influenza": {
+   "value": 0.08,
+   "source": "cdc-flu-burden",
+   "isAssumed": false
+  },
+  "common-cold": {
+   "value": 0.17,
+   "source": "expert-estimate",
+   "isAssumed": true
+  },
+  "covid-19": {
+   "value": 0.06,
+   "source": "expert-estimate",
+   "isAssumed": true
+  },
+  "allergic-rhinitis": {
+   "value": 0.08,
+   "source": "cdc-nhis",
+   "isAssumed": false
+  },
+  "strep-throat": {
+   "value": 0.03,
+   "source": "idsa-gas",
+   "isAssumed": false
+  },
+  "bronchitis": {
+   "value": 0.04,
+   "source": "expert-estimate",
+   "isAssumed": true
+  },
+  "pneumonia": {
+   "value": 0.015,
+   "source": "expert-estimate",
+   "isAssumed": true
+  },
+  "gastroenteritis": {
+   "value": 0.06,
+   "source": "cdc-norovirus",
+   "isAssumed": false
+  },
+  "migraine": {
+   "value": 0.06,
+   "source": "expert-estimate",
+   "isAssumed": true
+  },
+  "type-2-diabetes": {
+   "value": 0.035,
+   "source": "expert-estimate",
+   "isAssumed": true
+  },
+  "other": {
+   "value": 0.37,
+   "source": "expert-estimate",
+   "isAssumed": true
+  }
+ },
+ "likelihoods": {
+  "influenza": {
+   "fever": {
+    "value": 0.8,
+    "source": "cdc-flu",
+    "isAssumed": false
+   },
+   "fatigue": {
+    "value": 0.85,
+    "source": "cdc-flu",
+    "isAssumed": false
+   },
+   "muscle-aches": {
+    "value": 0.8,
+    "source": "cdc-flu",
+    "isAssumed": false
+   },
+   "sore-throat": {
+    "value": 0.55,
+    "source": "cdc-flu",
+    "isAssumed": false
+   },
+   "runny-nose": {
+    "value": 0.5,
+    "source": "cdc-flu",
+    "isAssumed": false
+   },
+   "sneezing": {
+    "value": 0.3,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "loss-of-smell": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "cough": {
+    "value": 0.9,
+    "source": "cdc-flu",
+    "isAssumed": false
+   },
+   "dry-cough": {
+    "value": 0.6,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "shortness-of-breath": {
+    "value": 0.1,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "chest-pain": {
+    "value": 0.1,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "headache": {
+    "value": 0.7,
+    "source": "cdc-flu",
+    "isAssumed": false
+   },
+   "itchy-eyes": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "blurred-vision": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "light-sensitivity": {
+    "value": 0.08,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "nausea": {
+    "value": 0.15,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "vomiting": {
+    "value": 0.1,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "diarrhea": {
+    "value": 0.08,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "abdominal-pain": {
+    "value": 0.06,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "excessive-thirst": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "frequent-urination": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  "common-cold": {
+   "fever": {
+    "value": 0.1,
+    "source": "cdc-cold",
+    "isAssumed": false
+   },
+   "fatigue": {
+    "value": 0.4,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "muscle-aches": {
+    "value": 0.25,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "sore-throat": {
+    "value": 0.7,
+    "source": "cdc-cold",
+    "isAssumed": false
+   },
+   "runny-nose": {
+    "value": 0.9,
+    "source": "cdc-cold",
+    "isAssumed": false
+   },
+   "sneezing": {
+    "value": 0.75,
+    "source": "cdc-cold",
+    "isAssumed": false
+   },
+   "loss-of-smell": {
+    "value": 0.1,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "cough": {
+    "value": 0.6,
+    "source": "cdc-cold",
+    "isAssumed": false
+   },
+   "dry-cough": {
+    "value": 0.25,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "shortness-of-breath": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "chest-pain": {
+    "value": 0.04,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "headache": {
+    "value": 0.3,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "itchy-eyes": {
+    "value": 0.1,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "blurred-vision": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "light-sensitivity": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "nausea": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "vomiting": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "diarrhea": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "abdominal-pain": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "excessive-thirst": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "frequent-urination": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  "covid-19": {
+   "fever": {
+    "value": 0.58,
+    "source": "who-covid",
+    "isAssumed": false
+   },
+   "fatigue": {
+    "value": 0.65,
+    "source": "who-covid",
+    "isAssumed": false
+   },
+   "muscle-aches": {
+    "value": 0.45,
+    "source": "who-covid",
+    "isAssumed": false
+   },
+   "sore-throat": {
+    "value": 0.4,
+    "source": "who-covid",
+    "isAssumed": false
+   },
+   "runny-nose": {
+    "value": 0.35,
+    "source": "who-covid",
+    "isAssumed": false
+   },
+   "sneezing": {
+    "value": 0.15,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "loss-of-smell": {
+    "value": 0.4,
+    "source": "who-covid",
+    "isAssumed": false
+   },
+   "cough": {
+    "value": 0.65,
+    "source": "who-covid",
+    "isAssumed": false
+   },
+   "dry-cough": {
+    "value": 0.5,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "shortness-of-breath": {
+    "value": 0.25,
+    "source": "who-covid",
+    "isAssumed": false
+   },
+   "chest-pain": {
+    "value": 0.12,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "headache": {
+    "value": 0.5,
+    "source": "who-covid",
+    "isAssumed": false
+   },
+   "itchy-eyes": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "blurred-vision": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "light-sensitivity": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "nausea": {
+    "value": 0.15,
+    "source": "who-covid",
+    "isAssumed": false
+   },
+   "vomiting": {
+    "value": 0.07,
+    "source": "who-covid",
+    "isAssumed": false
+   },
+   "diarrhea": {
+    "value": 0.2,
+    "source": "who-covid",
+    "isAssumed": false
+   },
+   "abdominal-pain": {
+    "value": 0.08,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "excessive-thirst": {
+    "value": 0.04,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "frequent-urination": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  "allergic-rhinitis": {
+   "fever": {
+    "value": 0.01,
+    "source": "aaaai-rhinitis",
+    "isAssumed": false
+   },
+   "fatigue": {
+    "value": 0.35,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "muscle-aches": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "sore-throat": {
+    "value": 0.3,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "runny-nose": {
+    "value": 0.9,
+    "source": "aaaai-rhinitis",
+    "isAssumed": false
+   },
+   "sneezing": {
+    "value": 0.9,
+    "source": "aaaai-rhinitis",
+    "isAssumed": false
+   },
+   "loss-of-smell": {
+    "value": 0.15,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "cough": {
+    "value": 0.25,
+    "source": "aaaai-rhinitis",
+    "isAssumed": false
+   },
+   "dry-cough": {
+    "value": 0.2,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "shortness-of-breath": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "chest-pain": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "headache": {
+    "value": 0.25,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "itchy-eyes": {
+    "value": 0.7,
+    "source": "aaaai-rhinitis",
+    "isAssumed": false
+   },
+   "blurred-vision": {
+    "value": 0.04,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "light-sensitivity": {
+    "value": 0.04,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "nausea": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "vomiting": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "diarrhea": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "abdominal-pain": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "excessive-thirst": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "frequent-urination": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  "strep-throat": {
+   "fever": {
+    "value": 0.65,
+    "source": "idsa-gas",
+    "isAssumed": false
+   },
+   "fatigue": {
+    "value": 0.4,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "muscle-aches": {
+    "value": 0.25,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "sore-throat": {
+    "value": 0.95,
+    "source": "idsa-gas",
+    "isAssumed": false
+   },
+   "runny-nose": {
+    "value": 0.1,
+    "source": "idsa-gas",
+    "isAssumed": false
+   },
+   "sneezing": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "loss-of-smell": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "cough": {
+    "value": 0.1,
+    "source": "idsa-gas",
+    "isAssumed": false
+   },
+   "dry-cough": {
+    "value": 0.08,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "shortness-of-breath": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "chest-pain": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "headache": {
+    "value": 0.45,
+    "source": "idsa-gas",
+    "isAssumed": false
+   },
+   "itchy-eyes": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "blurred-vision": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "light-sensitivity": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "nausea": {
+    "value": 0.2,
+    "source": "idsa-gas",
+    "isAssumed": false
+   },
+   "vomiting": {
+    "value": 0.15,
+    "source": "idsa-gas",
+    "isAssumed": false
+   },
+   "diarrhea": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "abdominal-pain": {
+    "value": 0.25,
+    "source": "idsa-gas",
+    "isAssumed": false
+   },
+   "excessive-thirst": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "frequent-urination": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  "bronchitis": {
+   "fever": {
+    "value": 0.15,
+    "source": "cdc-bronchitis",
+    "isAssumed": false
+   },
+   "fatigue": {
+    "value": 0.55,
+    "source": "cdc-bronchitis",
+    "isAssumed": false
+   },
+   "muscle-aches": {
+    "value": 0.3,
+    "source": "cdc-bronchitis",
+    "isAssumed": false
+   },
+   "sore-throat": {
+    "value": 0.35,
+    "source": "cdc-bronchitis",
+    "isAssumed": false
+   },
+   "runny-nose": {
+    "value": 0.4,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "sneezing": {
+    "value": 0.15,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "loss-of-smell": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "cough": {
+    "value": 0.98,
+    "source": "cdc-bronchitis",
+    "isAssumed": false
+   },
+   "dry-cough": {
+    "value": 0.45,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "shortness-of-breath": {
+    "value": 0.3,
+    "source": "cdc-bronchitis",
+    "isAssumed": false
+   },
+   "chest-pain": {
+    "value": 0.35,
+    "source": "cdc-bronchitis",
+    "isAssumed": false
+   },
+   "headache": {
+    "value": 0.3,
+    "source": "cdc-bronchitis",
+    "isAssumed": false
+   },
+   "itchy-eyes": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "blurred-vision": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "light-sensitivity": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "nausea": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "vomiting": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "diarrhea": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "abdominal-pain": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "excessive-thirst": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "frequent-urination": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  "pneumonia": {
+   "fever": {
+    "value": 0.75,
+    "source": "ats-idsa-cap",
+    "isAssumed": false
+   },
+   "fatigue": {
+    "value": 0.7,
+    "source": "ats-idsa-cap",
+    "isAssumed": false
+   },
+   "muscle-aches": {
+    "value": 0.35,
+    "source": "ats-idsa-cap",
+    "isAssumed": false
+   },
+   "sore-throat": {
+    "value": 0.15,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "runny-nose": {
+    "value": 0.12,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "sneezing": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "loss-of-smell": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "cough": {
+    "value": 0.88,
+    "source": "ats-idsa-cap",
+    "isAssumed": false
+   },
+   "dry-cough": {
+    "value": 0.35,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "shortness-of-breath": {
+    "value": 0.7,
+    "source": "ats-idsa-cap",
+    "isAssumed": false
+   },
+   "chest-pain": {
+    "value": 0.45,
+    "source": "ats-idsa-cap",
+    "isAssumed": false
+   },
+   "headache": {
+    "value": 0.3,
+    "source": "ats-idsa-cap",
+    "isAssumed": false
+   },
+   "itchy-eyes": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "blurred-vision": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "light-sensitivity": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "nausea": {
+    "value": 0.25,
+    "source": "ats-idsa-cap",
+    "isAssumed": false
+   },
+   "vomiting": {
+    "value": 0.15,
+    "source": "ats-idsa-cap",
+    "isAssumed": false
+   },
+   "diarrhea": {
+    "value": 0.15,
+    "source": "ats-idsa-cap",
+    "isAssumed": false
+   },
+   "abdominal-pain": {
+    "value": 0.1,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "excessive-thirst": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "frequent-urination": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  "gastroenteritis": {
+   "fever": {
+    "value": 0.4,
+    "source": "cdc-norovirus",
+    "isAssumed": false
+   },
+   "fatigue": {
+    "value": 0.6,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "muscle-aches": {
+    "value": 0.35,
+    "source": "cdc-norovirus",
+    "isAssumed": false
+   },
+   "sore-throat": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "runny-nose": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "sneezing": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "loss-of-smell": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "cough": {
+    "value": 0.04,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "dry-cough": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "shortness-of-breath": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "chest-pain": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "headache": {
+    "value": 0.3,
+    "source": "cdc-norovirus",
+    "isAssumed": false
+   },
+   "itchy-eyes": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "blurred-vision": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "light-sensitivity": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "nausea": {
+    "value": 0.85,
+    "source": "cdc-norovirus",
+    "isAssumed": false
+   },
+   "vomiting": {
+    "value": 0.75,
+    "source": "cdc-norovirus",
+    "isAssumed": false
+   },
+   "diarrhea": {
+    "value": 0.92,
+    "source": "cdc-norovirus",
+    "isAssumed": false
+   },
+   "abdominal-pain": {
+    "value": 0.85,
+    "source": "cdc-norovirus",
+    "isAssumed": false
+   },
+   "excessive-thirst": {
+    "value": 0.3,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "frequent-urination": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  "migraine": {
+   "fever": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "fatigue": {
+    "value": 0.5,
+    "source": "ichd-3",
+    "isAssumed": false
+   },
+   "muscle-aches": {
+    "value": 0.15,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "sore-throat": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "runny-nose": {
+    "value": 0.1,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "sneezing": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "loss-of-smell": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "cough": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "dry-cough": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "shortness-of-breath": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "chest-pain": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "headache": {
+    "value": 0.99,
+    "source": "ichd-3",
+    "isAssumed": false
+   },
+   "itchy-eyes": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "blurred-vision": {
+    "value": 0.35,
+    "source": "ichd-3",
+    "isAssumed": false
+   },
+   "light-sensitivity": {
+    "value": 0.85,
+    "source": "ichd-3",
+    "isAssumed": false
+   },
+   "nausea": {
+    "value": 0.75,
+    "source": "ichd-3",
+    "isAssumed": false
+   },
+   "vomiting": {
+    "value": 0.3,
+    "source": "ichd-3",
+    "isAssumed": false
+   },
+   "diarrhea": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "abdominal-pain": {
+    "value": 0.08,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "excessive-thirst": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "frequent-urination": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  "type-2-diabetes": {
+   "fever": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "fatigue": {
+    "value": 0.65,
+    "source": "cdc-diabetes",
+    "isAssumed": false
+   },
+   "muscle-aches": {
+    "value": 0.2,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "sore-throat": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "runny-nose": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "sneezing": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "loss-of-smell": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "cough": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "dry-cough": {
+    "value": 0.04,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "shortness-of-breath": {
+    "value": 0.08,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "chest-pain": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "headache": {
+    "value": 0.2,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "itchy-eyes": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "blurred-vision": {
+    "value": 0.4,
+    "source": "cdc-diabetes",
+    "isAssumed": false
+   },
+   "light-sensitivity": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "nausea": {
+    "value": 0.12,
+    "source": "cdc-diabetes",
+    "isAssumed": false
+   },
+   "vomiting": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "diarrhea": {
+    "value": 0.08,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "abdominal-pain": {
+    "value": 0.1,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "excessive-thirst": {
+    "value": 0.6,
+    "source": "cdc-diabetes",
+    "isAssumed": false
+   },
+   "frequent-urination": {
+    "value": 0.65,
+    "source": "cdc-diabetes",
+    "isAssumed": false
+   }
+  },
+  "other": {
+   "fever": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "fatigue": {
+    "value": 0.2,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "muscle-aches": {
+    "value": 0.1,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "sore-throat": {
+    "value": 0.08,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "runny-nose": {
+    "value": 0.08,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "sneezing": {
+    "value": 0.08,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "loss-of-smell": {
+    "value": 0.01,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "cough": {
+    "value": 0.1,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "dry-cough": {
+    "value": 0.06,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "shortness-of-breath": {
+    "value": 0.04,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "chest-pain": {
+    "value": 0.04,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "headache": {
+    "value": 0.15,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "itchy-eyes": {
+    "value": 0.06,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "blurred-vision": {
+    "value": 0.04,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "light-sensitivity": {
+    "value": 0.03,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "nausea": {
+    "value": 0.06,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "vomiting": {
+    "value": 0.02,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "diarrhea": {
+    "value": 0.05,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "abdominal-pain": {
+    "value": 0.07,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "excessive-thirst": {
+    "value": 0.04,
+    "source": "expert-estimate",
+    "isAssumed": true
+   },
+   "frequent-urination": {
+    "value": 0.06,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  }
+ },
+ "riskFactors": {
+  "age": {
+   "label": "Age group",
+   "states": [
+    {
+     "id": "child",
+     "label": "Child",
+     "detail": "0–17 years"
+    },
+    {
+     "id": "adult",
+     "label": "Adult",
+     "detail": "18–64 years"
+    },
+    {
+     "id": "older",
+     "label": "Older adult",
+     "detail": "65 years and over"
+    }
+   ],
+   "population": {
+    "child": {
+     "value": 0.22,
+     "source": "census",
+     "isAssumed": false
+    },
+    "adult": {
+     "value": 0.62,
+     "source": "census",
+     "isAssumed": false
+    },
+    "older": {
+     "value": 0.16,
+     "source": "census",
+     "isAssumed": false
+    }
+   }
+  },
+  "smoker": {
+   "label": "Smoker",
+   "states": [
+    {
+     "id": "yes",
+     "label": "Smoker",
+     "detail": "Smokes cigarettes now"
+    },
+    {
+     "id": "no",
+     "label": "Non-smoker",
+     "detail": "Does not smoke"
+    }
+   ],
+   "population": {
+    "yes": {
+     "value": 0.14,
+     "source": "cdc-smoking",
+     "isAssumed": false
+    },
+    "no": {
+     "value": 0.86,
+     "source": "cdc-smoking",
+     "isAssumed": false
+    }
+   }
+  },
+  "vaccinated": {
+   "label": "Vaccinated",
+   "states": [
+    {
+     "id": "yes",
+     "label": "Vaccinated",
+     "detail": "Flu and COVID-19 shots up to date"
+    },
+    {
+     "id": "no",
+     "label": "Not vaccinated",
+     "detail": "Not up to date"
+    }
+   ],
+   "population": {
+    "yes": {
+     "value": 0.5,
+     "source": "cdc-fluvaxview",
+     "isAssumed": false
+    },
+    "no": {
+     "value": 0.5,
+     "source": "cdc-fluvaxview",
+     "isAssumed": false
+    }
+   }
+  },
+  "season": {
+   "label": "Season",
+   "states": [
+    {
+     "id": "winter",
+     "label": "Winter",
+     "detail": "December to February"
+    },
+    {
+     "id": "spring",
+     "label": "Spring",
+     "detail": "March to May"
+    },
+    {
+     "id": "summer",
+     "label": "Summer",
+     "detail": "June to August"
+    },
+    {
+     "id": "autumn",
+     "label": "Autumn",
+     "detail": "September to November"
+    }
+   ],
+   "population": {
+    "winter": {
+     "value": 0.25,
+     "source": "calendar",
+     "isAssumed": false
+    },
+    "spring": {
+     "value": 0.25,
+     "source": "calendar",
+     "isAssumed": false
+    },
+    "summer": {
+     "value": 0.25,
+     "source": "calendar",
+     "isAssumed": false
+    },
+    "autumn": {
+     "value": 0.25,
+     "source": "calendar",
+     "isAssumed": false
+    }
+   }
+  },
+  "bmi": {
+   "label": "BMI category",
+   "states": [
+    {
+     "id": "healthy",
+     "label": "Under 25",
+     "detail": "Healthy range"
+    },
+    {
+     "id": "overweight",
+     "label": "25 to 29.9",
+     "detail": "Overweight"
+    },
+    {
+     "id": "obese",
+     "label": "30 or more",
+     "detail": "Obesity range"
+    }
+   ],
+   "population": {
+    "healthy": {
+     "value": 0.29,
+     "source": "cdc-nhanes",
+     "isAssumed": false
+    },
+    "overweight": {
+     "value": 0.31,
+     "source": "cdc-nhanes",
+     "isAssumed": false
+    },
+    "obese": {
+     "value": 0.4,
+     "source": "cdc-nhanes",
+     "isAssumed": false
+    }
+   }
+  },
+  "family": {
+   "label": "Family history",
+   "states": [
+    {
+     "id": "yes",
+     "label": "Family history",
+     "detail": "Close relative with migraine, allergy or diabetes"
+    },
+    {
+     "id": "no",
+     "label": "No family history",
+     "detail": "No such relatives"
+    }
+   ],
+   "population": {
+    "yes": {
+     "value": 0.35,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 0.65,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   }
+  }
+ },
+ "riskMultipliers": {
+  "influenza": {
+   "age": {
+    "child": {
+     "value": 1.3,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "adult": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "older": {
+     "value": 1.2,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "smoker": {
+    "yes": {
+     "value": 1.15,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "vaccinated": {
+    "yes": {
+     "value": 0.45,
+     "source": "cdc-flu-ve",
+     "isAssumed": false
+    },
+    "no": {
+     "value": 1,
+     "source": "cdc-flu-ve",
+     "isAssumed": false
+    }
+   },
+   "season": {
+    "winter": {
+     "value": 2,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "spring": {
+     "value": 0.8,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "summer": {
+     "value": 0.25,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "autumn": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "bmi": {
+    "healthy": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "overweight": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "obese": {
+     "value": 1.1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "family": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   }
+  },
+  "common-cold": {
+   "age": {
+    "child": {
+     "value": 1.6,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "adult": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "older": {
+     "value": 0.8,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "smoker": {
+    "yes": {
+     "value": 1.1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "vaccinated": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "season": {
+    "winter": {
+     "value": 1.4,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "spring": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "summer": {
+     "value": 0.6,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "autumn": {
+     "value": 1.2,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "bmi": {
+    "healthy": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "overweight": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "obese": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "family": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   }
+  },
+  "covid-19": {
+   "age": {
+    "child": {
+     "value": 0.8,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "adult": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "older": {
+     "value": 1.3,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "smoker": {
+    "yes": {
+     "value": 1.2,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "vaccinated": {
+    "yes": {
+     "value": 0.5,
+     "source": "cdc-covid",
+     "isAssumed": false
+    },
+    "no": {
+     "value": 1,
+     "source": "cdc-covid",
+     "isAssumed": false
+    }
+   },
+   "season": {
+    "winter": {
+     "value": 1.4,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "spring": {
+     "value": 0.9,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "summer": {
+     "value": 1.1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "autumn": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "bmi": {
+    "healthy": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "overweight": {
+     "value": 1.05,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "obese": {
+     "value": 1.2,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "family": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   }
+  },
+  "allergic-rhinitis": {
+   "age": {
+    "child": {
+     "value": 1.2,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "adult": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "older": {
+     "value": 0.6,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "smoker": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "vaccinated": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "season": {
+    "winter": {
+     "value": 0.4,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "spring": {
+     "value": 2.5,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "summer": {
+     "value": 1.2,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "autumn": {
+     "value": 1.5,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "bmi": {
+    "healthy": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "overweight": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "obese": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "family": {
+    "yes": {
+     "value": 2.2,
+     "source": "aaaai-rhinitis",
+     "isAssumed": false
+    },
+    "no": {
+     "value": 1,
+     "source": "aaaai-rhinitis",
+     "isAssumed": false
+    }
+   }
+  },
+  "strep-throat": {
+   "age": {
+    "child": {
+     "value": 2.5,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "adult": {
+     "value": 0.8,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "older": {
+     "value": 0.4,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "smoker": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "vaccinated": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "season": {
+    "winter": {
+     "value": 1.5,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "spring": {
+     "value": 1.4,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "summer": {
+     "value": 0.5,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "autumn": {
+     "value": 0.9,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "bmi": {
+    "healthy": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "overweight": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "obese": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "family": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   }
+  },
+  "bronchitis": {
+   "age": {
+    "child": {
+     "value": 0.8,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "adult": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "older": {
+     "value": 1.3,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "smoker": {
+    "yes": {
+     "value": 2.5,
+     "source": "cdc-bronchitis",
+     "isAssumed": false
+    },
+    "no": {
+     "value": 1,
+     "source": "cdc-bronchitis",
+     "isAssumed": false
+    }
+   },
+   "vaccinated": {
+    "yes": {
+     "value": 0.85,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "season": {
+    "winter": {
+     "value": 1.6,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "spring": {
+     "value": 0.9,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "summer": {
+     "value": 0.5,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "autumn": {
+     "value": 1.1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "bmi": {
+    "healthy": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "overweight": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "obese": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "family": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   }
+  },
+  "pneumonia": {
+   "age": {
+    "child": {
+     "value": 0.8,
+     "source": "cdc-pneumonia",
+     "isAssumed": false
+    },
+    "adult": {
+     "value": 0.7,
+     "source": "cdc-pneumonia",
+     "isAssumed": false
+    },
+    "older": {
+     "value": 3,
+     "source": "cdc-pneumonia",
+     "isAssumed": false
+    }
+   },
+   "smoker": {
+    "yes": {
+     "value": 2,
+     "source": "cdc-pneumonia",
+     "isAssumed": false
+    },
+    "no": {
+     "value": 1,
+     "source": "cdc-pneumonia",
+     "isAssumed": false
+    }
+   },
+   "vaccinated": {
+    "yes": {
+     "value": 0.6,
+     "source": "cdc-pneumonia",
+     "isAssumed": false
+    },
+    "no": {
+     "value": 1,
+     "source": "cdc-pneumonia",
+     "isAssumed": false
+    }
+   },
+   "season": {
+    "winter": {
+     "value": 1.6,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "spring": {
+     "value": 0.9,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "summer": {
+     "value": 0.6,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "autumn": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "bmi": {
+    "healthy": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "overweight": {
+     "value": 1.1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "obese": {
+     "value": 1.3,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "family": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   }
+  },
+  "gastroenteritis": {
+   "age": {
+    "child": {
+     "value": 1.8,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "adult": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "older": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "smoker": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "vaccinated": {
+    "yes": {
+     "value": 0.8,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "season": {
+    "winter": {
+     "value": 1.5,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "spring": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "summer": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "autumn": {
+     "value": 0.9,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "bmi": {
+    "healthy": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "overweight": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "obese": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "family": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   }
+  },
+  "migraine": {
+   "age": {
+    "child": {
+     "value": 0.5,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "adult": {
+     "value": 1.4,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "older": {
+     "value": 0.6,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "smoker": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "vaccinated": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "season": {
+    "winter": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "spring": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "summer": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "autumn": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "bmi": {
+    "healthy": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "overweight": {
+     "value": 1.1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "obese": {
+     "value": 1.3,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "family": {
+    "yes": {
+     "value": 2,
+     "source": "ichd-3",
+     "isAssumed": false
+    },
+    "no": {
+     "value": 1,
+     "source": "ichd-3",
+     "isAssumed": false
+    }
+   }
+  },
+  "type-2-diabetes": {
+   "age": {
+    "child": {
+     "value": 0.05,
+     "source": "cdc-diabetes",
+     "isAssumed": false
+    },
+    "adult": {
+     "value": 0.7,
+     "source": "cdc-diabetes",
+     "isAssumed": false
+    },
+    "older": {
+     "value": 2.5,
+     "source": "cdc-diabetes",
+     "isAssumed": false
+    }
+   },
+   "smoker": {
+    "yes": {
+     "value": 1.3,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "vaccinated": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "season": {
+    "winter": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "spring": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "summer": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "autumn": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "bmi": {
+    "healthy": {
+     "value": 0.4,
+     "source": "cdc-diabetes",
+     "isAssumed": false
+    },
+    "overweight": {
+     "value": 1,
+     "source": "cdc-diabetes",
+     "isAssumed": false
+    },
+    "obese": {
+     "value": 2.8,
+     "source": "cdc-diabetes",
+     "isAssumed": false
+    }
+   },
+   "family": {
+    "yes": {
+     "value": 2.4,
+     "source": "cdc-diabetes",
+     "isAssumed": false
+    },
+    "no": {
+     "value": 1,
+     "source": "cdc-diabetes",
+     "isAssumed": false
+    }
+   }
+  },
+  "other": {
+   "age": {
+    "child": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "adult": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "older": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "smoker": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "vaccinated": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "season": {
+    "winter": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "spring": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "summer": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "autumn": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "bmi": {
+    "healthy": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "overweight": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "obese": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   },
+   "family": {
+    "yes": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    },
+    "no": {
+     "value": 1,
+     "source": "expert-estimate",
+     "isAssumed": true
+    }
+   }
+  }
+ },
+ "cptInteractions": [
+  {
+   "disease": "influenza",
+   "when": {
+    "vaccinated": "yes",
+    "age": "older"
+   },
+   "multiplier": {
+    "value": 1.25,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  {
+   "disease": "covid-19",
+   "when": {
+    "vaccinated": "no",
+    "age": "older"
+   },
+   "multiplier": {
+    "value": 1.3,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  {
+   "disease": "bronchitis",
+   "when": {
+    "smoker": "yes",
+    "season": "winter"
+   },
+   "multiplier": {
+    "value": 1.3,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  {
+   "disease": "pneumonia",
+   "when": {
+    "smoker": "yes",
+    "age": "older"
+   },
+   "multiplier": {
+    "value": 1.5,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  {
+   "disease": "allergic-rhinitis",
+   "when": {
+    "family": "yes",
+    "season": "spring"
+   },
+   "multiplier": {
+    "value": 1.4,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  {
+   "disease": "strep-throat",
+   "when": {
+    "age": "child",
+    "season": "winter"
+   },
+   "multiplier": {
+    "value": 1.2,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  {
+   "disease": "migraine",
+   "when": {
+    "age": "adult",
+    "family": "yes"
+   },
+   "multiplier": {
+    "value": 1.3,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  {
+   "disease": "type-2-diabetes",
+   "when": {
+    "bmi": "obese",
+    "family": "yes"
+   },
+   "multiplier": {
+    "value": 1.5,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  },
+  {
+   "disease": "type-2-diabetes",
+   "when": {
+    "age": "older",
+    "bmi": "obese"
+   },
+   "multiplier": {
+    "value": 1.3,
+    "source": "expert-estimate",
+    "isAssumed": true
+   }
+  }
+ ]
+}

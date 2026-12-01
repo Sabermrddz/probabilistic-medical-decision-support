@@ -1,0 +1,228 @@
+{
+  "systems": {
+    "general": { "label": "Whole body", "blurb": "Signs you feel everywhere" },
+    "nose-throat": { "label": "Nose and throat", "blurb": "Where most colds start" },
+    "lungs-chest": { "label": "Lungs and chest", "blurb": "Breathing and coughing" },
+    "head-eyes": { "label": "Head and eyes", "blurb": "Pain, sight and light" },
+    "digestive": { "label": "Stomach and gut", "blurb": "Digestion and belly pain" },
+    "metabolic": { "label": "Water and sugar balance", "blurb": "Thirst and urine" }
+  },
+  "symptoms": {
+    "fever": {
+      "name": "Fever",
+      "system": "general",
+      "definition": "Your body is hotter than normal, usually above 38 °C (100.4 °F). It often means your body is fighting germs.",
+      "example": "You feel hot and shivery, and the thermometer shows 38.5 °C."
+    },
+    "fatigue": {
+      "name": "Fatigue",
+      "system": "general",
+      "definition": "Feeling very tired even after you rest. Your body feels heavy and slow.",
+      "example": "Climbing one flight of stairs feels as hard as running."
+    },
+    "muscle-aches": {
+      "name": "Muscle aches",
+      "system": "general",
+      "definition": "Sore, tender muscles in many places, like after a very hard workout.",
+      "example": "Your arms and legs ache even though you did no exercise."
+    },
+    "sore-throat": {
+      "name": "Sore throat",
+      "system": "nose-throat",
+      "definition": "Your throat hurts or feels scratchy, especially when you swallow.",
+      "example": "Swallowing a sip of water feels like swallowing a small stone."
+    },
+    "runny-nose": {
+      "name": "Runny nose",
+      "system": "nose-throat",
+      "definition": "Your nose keeps dripping clear or colored liquid.",
+      "example": "You go through half a box of tissues in one afternoon."
+    },
+    "sneezing": {
+      "name": "Sneezing",
+      "system": "nose-throat",
+      "definition": "A sudden, loud burst of air from your nose that you cannot hold back.",
+      "example": "You sneeze five times in a row when you walk into a dusty room."
+    },
+    "loss-of-smell": {
+      "name": "Loss of smell",
+      "system": "nose-throat",
+      "definition": "You cannot smell things the way you normally do.",
+      "example": "A fresh cup of coffee smells like nothing at all."
+    },
+    "cough": {
+      "name": "Cough",
+      "system": "lungs-chest",
+      "definition": "A quick burst of air that clears your throat or chest. It can be wet or dry.",
+      "example": "You cough so much at night that it wakes you up."
+    },
+    "dry-cough": {
+      "name": "Dry cough",
+      "system": "lungs-chest",
+      "definition": "A cough that brings up no spit or mucus. It often feels tickly.",
+      "example": "A tickle in your throat makes you cough again and again."
+    },
+    "shortness-of-breath": {
+      "name": "Shortness of breath",
+      "system": "lungs-chest",
+      "definition": "Feeling like you cannot get enough air, even when you are not running.",
+      "example": "You get out of breath just walking across the room."
+    },
+    "chest-pain": {
+      "name": "Chest pain",
+      "system": "lungs-chest",
+      "definition": "Pain, tightness or pressure in the middle of your chest.",
+      "example": "A sharp pain when you take a deep breath."
+    },
+    "headache": {
+      "name": "Headache",
+      "system": "head-eyes",
+      "definition": "Pain or pressure somewhere in your head. It can be dull, sharp or throbbing.",
+      "example": "A pounding feeling behind your eyes makes it hard to read."
+    },
+    "itchy-eyes": {
+      "name": "Itchy eyes",
+      "system": "head-eyes",
+      "definition": "Your eyes feel scratchy and make you want to rub them.",
+      "example": "Your eyes itch and water as soon as pollen season starts."
+    },
+    "blurred-vision": {
+      "name": "Blurred vision",
+      "system": "head-eyes",
+      "definition": "Things look fuzzy or out of focus.",
+      "example": "Words on the board look smudged even when you wear your glasses."
+    },
+    "light-sensitivity": {
+      "name": "Light sensitivity",
+      "system": "head-eyes",
+      "definition": "Bright light hurts your eyes or makes your head hurt more.",
+      "example": "You close the curtains because daylight feels far too strong."
+    },
+    "nausea": {
+      "name": "Nausea",
+      "system": "digestive",
+      "definition": "Feeling sick to your stomach, as if you might throw up.",
+      "example": "The smell of food suddenly makes you feel queasy."
+    },
+    "vomiting": {
+      "name": "Vomiting",
+      "system": "digestive",
+      "definition": "Throwing up what is in your stomach through your mouth.",
+      "example": "You throw up twice after dinner."
+    },
+    "diarrhea": {
+      "name": "Diarrhea",
+      "system": "digestive",
+      "definition": "Loose, watery poop that comes often.",
+      "example": "You run to the toilet several times in one morning."
+    },
+    "abdominal-pain": {
+      "name": "Abdominal pain",
+      "system": "digestive",
+      "definition": "Pain or cramps in your belly area.",
+      "example": "A cramping feeling comes in waves after you eat."
+    },
+    "excessive-thirst": {
+      "name": "Excessive thirst",
+      "system": "metabolic",
+      "definition": "Being very thirsty all the time, even when you drink a lot.",
+      "example": "You refill your water bottle three times before lunch."
+    },
+    "frequent-urination": {
+      "name": "Frequent urination",
+      "system": "metabolic",
+      "definition": "Needing to pee much more often than usual.",
+      "example": "You get up several times each night to use the toilet."
+    }
+  },
+  "diseases": {
+    "influenza": {
+      "name": "Influenza",
+      "description": "Influenza, or the flu, is a virus that infects your nose, throat and lungs. It hits fast and makes you feel very unwell.",
+      "usual": "Fever, cough, muscle aches and tiredness.",
+      "per100": 8,
+      "per100Note": "catch it in a typical flu season",
+      "confirmationTest": "Rapid influenza molecular test on a nose or throat swab"
+    },
+    "common-cold": {
+      "name": "Common cold",
+      "description": "A mild virus infection of the nose and throat. Most people feel better in about a week.",
+      "usual": "Runny nose, sneezing and a sore throat.",
+      "per100": 60,
+      "per100Note": "get at least one in a typical year",
+      "confirmationTest": "Usually none: a check-up is enough to rule out other causes"
+    },
+    "covid-19": {
+      "name": "COVID-19",
+      "description": "An infection caused by the SARS-CoV-2 virus. It can feel like a cold or the flu, and some people lose their sense of smell.",
+      "usual": "Cough, fever, tiredness and loss of smell.",
+      "per100": 5,
+      "per100Note": "are infected in a recent year",
+      "confirmationTest": "COVID-19 antigen or PCR test"
+    },
+    "allergic-rhinitis": {
+      "name": "Allergic rhinitis",
+      "description": "Also called hay fever. Your nose and eyes react to pollen, dust or pet hair as if they were germs.",
+      "usual": "Sneezing, runny nose and itchy eyes.",
+      "per100": 8,
+      "per100Note": "adults have hay fever",
+      "confirmationTest": "Allergy skin-prick test or blood test"
+    },
+    "strep-throat": {
+      "name": "Strep throat",
+      "description": "A throat infection caused by bacteria called group A streptococcus. It makes your throat very sore, often without a cough.",
+      "usual": "A very sore throat and fever, with little or no cough.",
+      "per100": 3,
+      "per100Note": "get it in a typical year",
+      "confirmationTest": "Rapid strep antigen test or throat culture"
+    },
+    "bronchitis": {
+      "name": "Bronchitis",
+      "description": "Swelling in the tubes that carry air into your lungs. The main sign is a cough that can last for weeks.",
+      "usual": "A long cough, tiredness and chest soreness.",
+      "per100": 5,
+      "per100Note": "adults get it in a typical year",
+      "confirmationTest": "Check-up of the lungs; chest X-ray if pneumonia is possible"
+    },
+    "pneumonia": {
+      "name": "Pneumonia",
+      "description": "An infection that fills the tiny air sacs in your lungs with fluid. It can make breathing hard.",
+      "usual": "Cough, fever and trouble breathing.",
+      "per100": 1,
+      "per100Note": "adults get it in a typical year",
+      "confirmationTest": "Chest X-ray"
+    },
+    "gastroenteritis": {
+      "name": "Gastroenteritis",
+      "description": "A stomach and gut infection, often called a stomach bug. It causes vomiting and watery poop.",
+      "usual": "Nausea, vomiting, diarrhea and belly cramps.",
+      "per100": 7,
+      "per100Note": "catch norovirus in a typical year",
+      "confirmationTest": "Hydration check; stool test if it lasts more than a week"
+    },
+    "migraine": {
+      "name": "Migraine",
+      "description": "A strong, throbbing headache, often on one side of the head. Light, noise and smells can make it worse.",
+      "usual": "A pounding headache with nausea and light sensitivity.",
+      "per100": 12,
+      "per100Note": "live with migraine",
+      "confirmationTest": "Neurological exam and a headache diary"
+    },
+    "type-2-diabetes": {
+      "name": "Type 2 diabetes",
+      "description": "A long-term condition where the body cannot use sugar well, so sugar builds up in the blood. It often brings thirst and frequent peeing.",
+      "usual": "Thirst, frequent urination, tiredness and blurred vision.",
+      "per100": 11,
+      "per100Note": "have diabetes",
+      "confirmationTest": "HbA1c or fasting blood glucose test"
+    },
+    "other": {
+      "name": "No disease / other",
+      "description": "Either no illness, or something outside these ten conditions. Keeping this option stops the model from forcing a match.",
+      "usual": "Mild, scattered symptoms that fit no single pattern.",
+      "per100": null,
+      "per100Note": "",
+      "confirmationTest": null
+    }
+  }
+}
