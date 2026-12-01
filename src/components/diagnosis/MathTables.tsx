@@ -411,12 +411,12 @@ export function Step3({ trace }: { trace: Trace }) {
 
 // ---- Enumeration (Bayesian network) -----------------------------------------------------------------------
 
-export function EnumerationStep({ trace }: { trace: BayesNetTrace }) {
+export function EnumerationStep({ trace, n = 4 }: { trace: BayesNetTrace; n?: number }) {
   const rows: EnumerationRow[] = trace.enumeration;
   const [limit, setLimit] = useState(44);
   const max = useMemo(() => rows.reduce((m, r) => Math.max(m, r.joint), 0), [rows]);
   return (
-    <StepCard n={3} title="Enumeration: one row per joint assignment" tex={"P(r, D, e)=P(r)\\cdot P(D\\mid r)\\cdot\\prod_i P(e_i\\mid D)"}>
+    <StepCard n={n} title="Enumeration: one row per joint assignment" tex={"P(r, D, e)=P(r)\\cdot P(D\\mid r)\\cdot\\prod_i P(e_i\\mid D)"}>
       <p className="text-base text-body">
         {rows.length} rows = {trace.step1.assignments.length} risk-factor assignment{trace.step1.assignments.length === 1 ? "" : "s"} × {DISEASE_IDS.length} conditions. Each joint is the product of three numbers.
       </p>

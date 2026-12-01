@@ -1,6 +1,6 @@
 "use client";
 
-import { useInView, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { ReplayIcon } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
@@ -12,19 +12,16 @@ export const part = (cls: string, tex: string) => `\\htmlClass{${cls}}{${tex}}`;
 interface Props {
   formulas: string[];
   label: string;
+  caption?: string;
 }
 
-/** KaTeX formulas that write themselves term by term when they scroll into view, with a Replay button. */
-export function AnimatedFormula({ formulas, label }: Props) {
+function FormulaStage({ formulas, label, animate }: { formulas: string[]; label: string; animate: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
   const reduce = useReducedMotion();
-  const [run, setRun] = useState(0);
   const [play, setPlay] = useState(false);
 
   useEffect(() => {
-    if (!inView) return;
-    setPlay(false);
+    if (!animate || reduce) return;
     let id2 = 0;
     const id1 = requestAnimationFrame(() => {
       id2 = requestAnimationFrame(() => setPlay(true));
@@ -33,16 +30,28 @@ export function AnimatedFormula({ formulas, label }: Props) {
       cancelAnimationFrame(id1);
       cancelAnimationFrame(id2);
     };
-  }, [inView, run]);
+  }, [animate, reduce]);
+
+  const isStatic = !animate || Boolean(reduce);
 
   return (
-    <div className="rounded-card border border-line bg-white p-4 md:p-6">
-      <div ref={ref} className="fx space-y-3 overflow-x-auto" data-play={play} data-static={reduce ? "true" : "false"} role="img" aria-label={label}>
-        {formulas.map((f) => (
-          <Tex key={f} tex={f} display />
-        ))}
-      </div>
-      <div className="mt-3 flex justify-end">
+    <div ref={ref} className="fx space-y-3 overflow-x-auto" data-play={play} data-static={isStatic ? "true" : "false"} role="img" aria-label={label}>
+      {formulas.map((f) => (
+        <Tex key={f} tex={f} display />
+      ))}
+    </div>
+  );
+}
+
+/** KaTeX formulas rendered immediately visible, with a Replay button for the term-by-term reveal. */
+export function AnimatedFormula({ formulas, label, caption }: Props) {
+  const [run, setRun] = useState(0);
+
+  return (
+    <div className="rounded-card border border-line bg-white p-5 md:p-6">
+      <FormulaStage key={run} formulas={formulas} label={label} animate={run > 0} />
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line/70 pt-3">
+        {caption ? <p className="max-w-[65ch] text-base leading-6 text-ink">{caption}</p> : <span />}
         <Button variant="secondary" size="sm" icon={<ReplayIcon size={18} />} iconPosition="left" magnetic={false} onClick={() => setRun((r) => r + 1)}>
           Replay
         </Button>

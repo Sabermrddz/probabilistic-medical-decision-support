@@ -1,3 +1,4 @@
+import type { DiseaseId } from "@/lib/ids";
 import { DISEASE_COLORS } from "@/lib/colors";
 import { ORGANS } from "./bodyLayout";
 
@@ -5,52 +6,74 @@ const H = 420;
 const W = 380;
 const CX = W / 2;
 
-/** Lightweight SVG body with the same organ glows: Suspense fallback, mobile fallback and WebGL-less fallback. */
-export function BodyFallback({ loading = false }: { loading?: boolean }) {
-  const limb = (x1: number, y1: number, x2: number, y2: number, w: number) => ({ x1, y1, x2, y2, strokeWidth: w });
-  const parts = [
-    limb(CX - 70, 128, CX - 159, 212, 22),
-    limb(CX + 70, 128, CX + 159, 212, 22),
-    limb(CX - 17, 232, CX - 21, 398, 32),
-    limb(CX + 17, 232, CX + 21, 398, 32),
-  ];
+/** Detailed lightweight human body. It is used for reduced-motion, mobile and WebGL-less devices. */
+export function BodyFallback({ loading = false, activeDisease }: { loading?: boolean; activeDisease?: DiseaseId }) {
   return (
-    <div className="absolute inset-0" role="img" aria-label="Stylized human body with glowing organs">
-      <svg viewBox={`0 0 ${W} ${H}`} className="absolute left-1/2 top-[12.5%] h-[75%] w-auto -translate-x-1/2 overflow-visible" focusable="false">
+    <div className="absolute inset-0" role="img" aria-label="Stylized human body with highlighted anatomical regions">
+      <svg viewBox={`0 0 ${W} ${H}`} className="absolute left-1/2 top-[5%] h-[90%] w-auto -translate-x-1/2 overflow-visible" focusable="false">
         <defs>
           {ORGANS.map((o) => (
             <radialGradient id={`g-${o.disease}`} key={o.disease}>
-              <stop offset="0%" stopColor={DISEASE_COLORS[o.disease].base} stopOpacity="0.85" />
+              <stop offset="0%" stopColor={DISEASE_COLORS[o.disease].base} stopOpacity="0.95" />
+              <stop offset="58%" stopColor={DISEASE_COLORS[o.disease].base} stopOpacity="0.42" />
               <stop offset="100%" stopColor={DISEASE_COLORS[o.disease].base} stopOpacity="0" />
             </radialGradient>
           ))}
+          <linearGradient id="body-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#F8FBFF" stopOpacity="0.96" />
+            <stop offset="58%" stopColor="#E0EEFF" stopOpacity="0.84" />
+            <stop offset="100%" stopColor="#BFD8FF" stopOpacity="0.72" />
+          </linearGradient>
+          <filter id="body-shadow" x="-40%" y="-20%" width="180%" height="150%">
+            <feGaussianBlur stdDeviation="7" />
+          </filter>
         </defs>
-        <g stroke="#9DBEF5" strokeLinecap="round" strokeLinejoin="round" fill="#DCEAFF" opacity={loading ? 0.7 : 1}>
-          {parts.map((p, i) => (
-            <line key={i} {...p} strokeWidth={p.strokeWidth + 4} />
-          ))}
-          <circle cx={CX} cy={48} r={48} strokeWidth={2} />
-          <rect x={CX - 12} y={92} width={24} height={26} strokeWidth={2} />
-          <path d={`M${CX - 80} 120 L${CX + 80} 120 L${CX + 38} 232 L${CX - 38} 232 Z`} strokeWidth={6} />
+
+        <ellipse cx={CX} cy="390" rx="112" ry="14" fill="#2563EB" opacity="0.08" filter="url(#body-shadow)" />
+
+        <g fill="url(#body-glass)" stroke="#86B4F5" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx={CX} cy="48" rx="43" ry="54" strokeWidth="2" />
+          <path d={`M${CX - 18} 92 C${CX - 20} 108 ${CX - 27} 116 ${CX - 40} 122 L${CX - 87} 139 C${CX - 117} 151 ${CX - 151} 182 ${CX - 160} 220`} strokeWidth="17" />
+          <path d={`M${CX + 18} 92 C${CX + 20} 108 ${CX + 27} 116 ${CX + 40} 122 L${CX + 87} 139 C${CX + 117} 151 ${CX + 151} 182 ${CX + 160} 220`} strokeWidth="17" />
+          <path d={`M${CX - 40} 122 C${CX - 76} 130 ${CX - 91} 151 ${CX - 84} 192 L${CX - 54} 247 C${CX - 40} 267 ${CX - 30} 292 ${CX - 25} 322 L${CX - 28} 382`} strokeWidth="25" />
+          <path d={`M${CX + 40} 122 C${CX + 76} 130 ${CX + 91} 151 ${CX + 84} 192 L${CX + 54} 247 C${CX + 40} 267 ${CX + 30} 292 ${CX + 25} 322 L${CX + 28} 382`} strokeWidth="25" />
+          <path d={`M${CX - 40} 118 C${CX - 23} 108 ${CX + 23} 108 ${CX + 40} 118 L${CX + 70} 174 C${CX + 73} 205 ${CX + 57} 238 ${CX + 42} 258 C${CX + 23} 276 ${CX - 23} 276 ${CX - 42} 258 C${CX - 57} 238 ${CX - 73} 205 ${CX - 70} 174 Z`} strokeWidth="3" />
+          <ellipse cx={CX - 29} cy="388" rx="34" ry="9" strokeWidth="2" />
+          <ellipse cx={CX + 29} cy="388" rx="34" ry="9" strokeWidth="2" />
         </g>
-        <g stroke="none">
-          {parts.map((p, i) => (
-            <line key={i} {...p} stroke="#DCEAFF" />
-          ))}
+
+        <g fill="none" stroke="#A8C8F7" strokeWidth="1.2" opacity="0.82">
+          <path d={`M${CX} 105 C${CX - 5} 145 ${CX - 4} 205 ${CX} 266`} />
+          <path d={`M${CX - 55} 164 C${CX - 28} 176 ${CX - 18} 178 ${CX} 180 C${CX + 18} 178 ${CX + 28} 176 ${CX + 55} 164`} />
+          <path d={`M${CX - 62} 220 C${CX - 34} 230 ${CX - 20} 232 ${CX} 232 C${CX + 20} 232 ${CX + 34} 230 ${CX + 62} 220`} />
+          <path d={`M${CX - 24} 12 C${CX - 17} 7 ${CX - 8} 4 ${CX} 4 C${CX + 8} 4 ${CX + 17} 7 ${CX + 24} 12`} />
         </g>
-        {ORGANS.map((o, i) => {
+
+        <g stroke="#FFFFFF" strokeWidth="1.5" fill="#F8FBFF" opacity="0.7">
+          <circle cx={CX - 14} cy="43" r="3" />
+          <circle cx={CX + 14} cy="43" r="3" />
+          <path d={`M${CX - 8} 72 Q${CX} 78 ${CX + 8} 72`} />
+        </g>
+
+        {ORGANS.map((o) => {
           const x = CX + o.pos[0] * H;
           const y = (1 - o.pos[1]) * H;
           const r = Math.max(o.size[0], o.size[1]) * H;
+          const active = !activeDisease || activeDisease === o.disease;
           return (
-            <g key={o.disease} transform={`translate(${x} ${y})`}>
-              <circle r={r * 2.6} fill={`url(#g-${o.disease})`} style={{ transformOrigin: "center", animation: `glow-pulse ${2.6 + (i % 3) * 0.4}s ease-in-out ${i * 0.2}s infinite` }} />
-              <ellipse rx={o.size[0] * H} ry={o.size[1] * H} fill={DISEASE_COLORS[o.disease].base} opacity="0.95" />
+            <g key={o.disease} transform={`translate(${x} ${y})`} opacity={active ? 1 : 0.42}>
+              <circle r={r * 3.1} fill={`url(#g-${o.disease})`} style={{ animation: `glow-pulse ${2.6 + (ORGANS.indexOf(o) % 3) * 0.45}s ease-in-out ${ORGANS.indexOf(o) * 0.16}s infinite` }} />
+              {o.disease === "pneumonia" || o.disease === "covid-19" ? (
+                <ellipse rx={r * 0.72} ry={r * 1.25} fill={DISEASE_COLORS[o.disease].base} opacity={active ? 0.9 : 0.3} />
+              ) : (
+                <ellipse rx={Math.max(r * 0.75, 5)} ry={Math.max(r * 0.58, 4)} fill={DISEASE_COLORS[o.disease].base} opacity={active ? 0.92 : 0.28} />
+              )}
             </g>
           );
         })}
+
+        {loading && <rect x="80" y="305" width="220" height="8" rx="4" className="skeleton" />}
       </svg>
-      {loading && <div className="skeleton absolute inset-x-[18%] bottom-[8%] h-3 opacity-80" aria-hidden="true" />}
     </div>
   );
 }

@@ -23,13 +23,48 @@ export function DonutChart({ posterior, title }: { posterior: DiseaseMap<number>
   const scale = width > 0 ? Math.min(1, width / VIEW_W) : 1;
   const font = 13 / scale;
 
-  let cum = 0;
-  const slices = DISEASE_IDS.map((id) => {
-    const s = { id, p: posterior[id], start: cum };
-    cum += posterior[id];
-    return s;
-  });
+  const slices = DISEASE_IDS.reduce<Array<{ id: (typeof DISEASE_IDS)[number]; p: number; start: number }>>((acc, id) => {
+    const start = acc.length === 0 ? 0 : acc[acc.length - 1].start + acc[acc.length - 1].p;
+    acc.push({ id, p: posterior[id], start });
+    return acc;
+  }, []);
   const top = slices.reduce((a, b) => (b.p > a.p ? b : a));
+
+  // Separate leader labels vertically on each side so adjacent slices never overlap.
+  const rawLabels = slices
+    .filter((s) => s.p >= 0.06)
+    .map((s) => {
+      const angle = (s.start + s.p / 2) * 2 * Math.PI - Math.PI / 2;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      const r1 = R + SW / 2 + 3;
+      const r2 = r1 + 14;
+      const x1 = CX + cos * r1;
+      const y1 = CY + sin * r1;
+      const x2 = CX + cos * r2;
+      const y2 = CY + sin * r2;
+      return { id: s.id, p: s.p, right: cos >= 0, x1, y1, x2, y2 };
+    });
+
+  const spreadSide = (list: typeof rawLabels) => {
+    const sorted = [...list].sort((a, b) => a.y2 - b.y2);
+    const minGap = font * 2 + 8;
+    const minY = 24;
+    const maxY = VIEW_H - 22;
+    const ys = sorted.map((l) => Math.max(minY, Math.min(maxY, l.y2)));
+    for (let i = 1; i < ys.length; i++) {
+      if (ys[i] - ys[i - 1] < minGap) ys[i] = ys[i - 1] + minGap;
+    }
+    if (ys.length > 0 && ys[ys.length - 1] > maxY) {
+      ys[ys.length - 1] = maxY;
+      for (let i = ys.length - 2; i >= 0; i--) {
+        if (ys[i + 1] - ys[i] < minGap) ys[i] = ys[i + 1] - minGap;
+      }
+    }
+    return sorted.map((l, idx) => ({ ...l, ly: ys[idx] }));
+  };
+
+  const leaderLabels = [...spreadSide(rawLabels.filter((l) => l.right)), ...spreadSide(rawLabels.filter((l) => !l.right))];
 
   return (
     <figure className="m-0">
@@ -55,30 +90,21 @@ export function DonutChart({ posterior, title }: { posterior: DiseaseMap<number>
               );
             })}
           </g>
-          {slices
-            .filter((s) => s.p >= 0.06)
-            .map((s) => {
-              const angle = (s.start + s.p / 2) * 2 * Math.PI - Math.PI / 2;
-              const cos = Math.cos(angle);
-              const sin = Math.sin(angle);
-              const r1 = R + SW / 2 + 3;
-              const r2 = r1 + 14;
-              const x2 = CX + cos * r2;
-              const y2 = CY + sin * r2;
-              const anchor = cos >= 0 ? "start" : "end";
-              const tx = x2 + (cos >= 0 ? 6 : -6);
-              return (
-                <g key={s.id}>
-                  <line x1={CX + cos * r1} y1={CY + sin * r1} x2={x2} y2={y2} stroke="#475569" strokeWidth={1.25} />
-                  <text x={tx} y={y2 - 2} textAnchor={anchor} fontSize={font} fontWeight={600} fill="#0F172A">
-                    {diseaseName(s.id)}
-                  </text>
-                  <text x={tx} y={y2 + font} textAnchor={anchor} fontSize={font} fontWeight={700} fill="#0F172A" style={{ fontFamily: "var(--font-mono)" }}>
-                    {(s.p * 100).toFixed(1)}%
-                  </text>
-                </g>
-              );
-            })}
+          {leaderLabels.map((l) => {
+            const anchor = l.right ? "start" : "end";
+            const tx = l.x2 + (l.right ? 6 : -6);
+            return (
+              <g key={l.id}>
+                <polyline points={`${l.x1},${l.y1} ${l.x2},${l.ly}`} fill="none" stroke="#475569" strokeWidth={1.25} />
+                <text x={tx} y={l.ly - 2} textAnchor={anchor} fontSize={font} fontWeight={600} fill="#0F172A" stroke="#ffffff" strokeWidth={4} strokeLinejoin="round" paintOrder="stroke">
+                  {diseaseName(l.id)}
+                </text>
+                <text x={tx} y={l.ly + font} textAnchor={anchor} fontSize={font} fontWeight={700} fill="#0F172A" stroke="#ffffff" strokeWidth={4} strokeLinejoin="round" paintOrder="stroke" style={{ fontFamily: "var(--font-mono)" }}>
+                  {(l.p * 100).toFixed(1)}%
+                </text>
+              </g>
+            );
+          })}
           <text x={CX} y={CY - 2} textAnchor="middle" fontSize={26 / Math.max(scale, 0.7)} fontWeight={700} fill="#0F172A" style={{ fontFamily: "var(--font-mono)" }}>
             {(top.p * 100).toFixed(0)}%
           </text>

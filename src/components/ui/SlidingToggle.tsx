@@ -45,7 +45,7 @@ export function SlidingToggle<T extends string>({ value, onChange, options, labe
     <div
       role="radiogroup"
       aria-label={label}
-      className={cn("relative grid rounded-control border border-line-strong bg-white p-1", fullWidth ? "w-full" : "w-fit", className)}
+      className={cn("relative grid rounded-control border border-line-strong bg-white p-1", fullWidth ? "w-full" : "w-fit max-w-full", className)}
       style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
     >
       <motion.span
@@ -72,8 +72,10 @@ export function SlidingToggle<T extends string>({ value, onChange, options, labe
             onClick={() => onChange(o.value)}
             onKeyDown={(e) => onKey(e, i)}
             className={cn(
-              "relative z-10 flex items-center justify-center rounded-[9px] px-3 font-semibold outline-none transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-offset-1 focus-visible:outline-accent/60",
-              size === "sm" ? "h-9 min-w-[72px] text-sm" : "h-11 min-w-[88px] text-base",
+              "relative z-10 flex items-center justify-center rounded-[9px] text-center font-semibold leading-tight outline-none transition-colors duration-150 focus-visible:outline-[3px] focus-visible:outline-offset-1 focus-visible:outline-accent/60",
+              size === "sm"
+                ? cn("min-h-9 min-w-0 px-2 py-1.5 text-sm", !fullWidth && "sm:min-w-[72px] sm:px-3")
+                : cn("min-h-11 min-w-0 px-2.5 py-2 text-base", !fullWidth && "sm:min-w-[88px] sm:px-3"),
               !selected && "text-body hover:text-ink",
             )}
             style={selected ? { color: o.activeText ?? "#fff" } : undefined}

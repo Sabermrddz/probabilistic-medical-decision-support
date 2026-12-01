@@ -58,12 +58,12 @@ describe("worked example", () => {
     expect(r.posterior.influenza.toFixed(4)).toBe("0.7568");
   });
 
-  it("the 3-node network example enumerates to P(Flu | Fever) = 0.088 / 0.177", () => {
+  it("the 3-node network example enumerates to P(Flu | Fever) = 0.0576 / 0.1504", () => {
     const ex = bayesNetExample();
     expect(ex.rows).toHaveLength(4);
-    expect(ex.sumFlu).toBeCloseTo(0.088, 10);
-    expect(ex.total).toBeCloseTo(0.177, 10);
-    expect(ex.posteriorFlu.toFixed(4)).toBe("0.4972");
+    expect(ex.sumFlu).toBeCloseTo(0.0576, 10);
+    expect(ex.total).toBeCloseTo(0.1504, 10);
+    expect(ex.posteriorFlu.toFixed(4)).toBe("0.3830");
   });
 });
 

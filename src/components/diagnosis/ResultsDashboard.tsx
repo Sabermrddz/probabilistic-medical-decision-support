@@ -46,7 +46,7 @@ export function ResultsDashboard({ evidence, order, method, onMethodChange, onAn
 
   return (
     <div className="grid gap-5 lg:grid-cols-12">
-      <Panel className="relative overflow-hidden p-6 md:p-8 lg:col-span-7">
+      <Panel id="diagnosis-most-likely" className="relative scroll-mt-28 overflow-hidden p-6 md:p-8 lg:col-span-7">
         <span className="absolute inset-y-0 left-0 w-1.5" style={{ backgroundColor: DISEASE_COLORS[top.id].base }} aria-hidden="true" />
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -55,9 +55,9 @@ export function ResultsDashboard({ evidence, order, method, onMethodChange, onAn
               <DiseaseHint id={top.id} />
             </h2>
           </div>
-          <div className="text-right">
+          <div className="text-left sm:text-right">
             <Counter value={top.p} format={pctFormat(1)} className="text-5xl font-bold text-ink" />
-            <p className="mt-1 flex items-center justify-end gap-2 text-base font-semibold text-ink">
+            <p className="mt-1 flex items-center gap-2 text-base font-semibold text-ink sm:justify-end">
               <span className="h-3 w-3 rounded-full" style={{ backgroundColor: band.color }} aria-hidden="true" />
               {band.label}
             </p>
@@ -126,7 +126,7 @@ export function ResultsDashboard({ evidence, order, method, onMethodChange, onAn
       </Panel>
 
       <Panel className="p-6 lg:col-span-12">
-        <MathBreakdown result={result} open={mathOpen} onOpenChange={onMathOpenChange} slug={slug} />
+        <MathBreakdown result={result} onMethodChange={onMethodChange} open={mathOpen} onOpenChange={onMathOpenChange} slug={slug} />
       </Panel>
     </div>
   );

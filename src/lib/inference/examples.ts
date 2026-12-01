@@ -56,8 +56,8 @@ export function naiveBayesExample(): NaiveBayesExample {
 
 export const BN_EXAMPLE_INPUT = {
   pVaccinated: 0.6,
-  pFluGivenVaccinated: 0.05,
-  pFluGivenUnvaccinated: 0.2,
+  pFluGivenVaccinated: 0.04,
+  pFluGivenUnvaccinated: 0.12,
   pFeverGivenFlu: 0.8,
   pFeverGivenNotFlu: 0.1,
 } as const;

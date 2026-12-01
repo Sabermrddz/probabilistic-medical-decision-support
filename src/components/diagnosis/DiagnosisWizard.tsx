@@ -68,7 +68,17 @@ export function DiagnosisWizard() {
     <div className="space-y-5">
       <Stepper step={step} onStep={setStep} />
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={step} initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -28 }} transition={tokens.soft}>
+        <motion.div
+          key={step}
+          initial={{ opacity: 0, x: 28 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -28 }}
+          transition={tokens.soft}
+          onAnimationComplete={() => {
+            const targetId = step === 1 ? "diagnosis-symptoms" : step === 2 ? "diagnosis-most-likely" : null;
+            if (targetId) document.getElementById(targetId)?.scrollIntoView({ behavior: "auto", block: "start" });
+          }}
+        >
           {step === 0 && <ProfileStep onNext={() => setStep(1)} />}
           {step === 1 && <SymptomStep />}
           {step === 2 && (

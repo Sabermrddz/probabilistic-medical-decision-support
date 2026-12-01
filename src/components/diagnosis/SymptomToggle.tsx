@@ -12,9 +12,9 @@ export function SymptomToggle({ value, onChange, name }: { value: SymptomState; 
       value={value}
       onChange={onChange}
       options={[
-        { value: "present", label: "Present", thumb: "#2563EB", activeText: "#FFFFFF" },
-        { value: "absent", label: "Absent", thumb: "#334155", activeText: "#FFFFFF" },
-        { value: "unknown", label: "Unknown", thumb: "#DCE9FF", activeText: "#0F172A" },
+        { value: "present", label: "Present", thumb: "#15803D", activeText: "#FFFFFF" },
+        { value: "absent", label: "Absent", thumb: "#DC2626", activeText: "#FFFFFF" },
+        { value: "unknown", label: "Unknown", thumb: "#E2E8F0", activeText: "#334155" },
       ]}
     />
   );

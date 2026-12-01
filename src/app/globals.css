@@ -43,6 +43,7 @@ html {
 
 body {
   min-height: 100vh;
+  overflow-x: clip;
   color: var(--color-body);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -169,7 +170,7 @@ main:focus, main:focus-visible { outline: none; }
 .fx[data-play="true"] .frac-line, .fx[data-static="true"] .frac-line { opacity: 1; }
 
 /* Range sliders (Sensitivity page). */
-.range { -webkit-appearance: none; appearance: none; height: 28px; width: 100%; background: transparent; cursor: pointer; }
+.range { display: block; -webkit-appearance: none; appearance: none; height: 28px; width: 100%; background: transparent; cursor: pointer; }
 .range::-webkit-slider-runnable-track { height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--fill, #2563eb) var(--pct, 50%), #dbe8ff var(--pct, 50%)); }
 .range::-moz-range-track { height: 8px; border-radius: 999px; background: #dbe8ff; }
 .range::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--fill, #2563eb); }
@@ -180,11 +181,11 @@ main:focus, main:focus-visible { outline: none; }
 .fx-post { color: #4f46e5; --delay: 0s; }
 .fx-prior { color: #2563eb; --delay: 0.6s; }
 .fx-like { color: #0d9488; --delay: 1.2s; }
-.fx-evidence { color: #475569; --delay: 1.8s; }
+.fx-evidence { color: #0f172a; --delay: 1.8s; }
 .fx-joint { color: #4f46e5; --delay: 0s; }
 .fx-cpt { color: #d97706; --delay: 0.7s; }
 .fx-product { color: #0d9488; --delay: 1.3s; }
-.fx-alpha { color: #475569; --delay: 0.8s; }
+.fx-alpha { color: #0f172a; --delay: 0.8s; }
 .fx-hidden { color: #7c3aed; --delay: 1.3s; }
 .fx-bnjoint { color: #2563eb; --delay: 1.8s; }
 

@@ -72,7 +72,7 @@ export function Welcome({ onEnter }: { onEnter: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label="Welcome to MediBayes"
-      className="welcome-root blueprint-surface fixed inset-0 z-[100] grid place-items-center overflow-hidden px-4 py-8"
+      className="welcome-root blueprint-surface fixed inset-0 z-[100] grid place-items-center overflow-y-auto px-4 py-8"
       initial={false}
       exit={{ clipPath: "inset(0 0 100% 0)", transition: { duration: reduce ? 0.01 : 0.95, ease: [0.76, 0, 0.24, 1] } }}
     >
@@ -85,35 +85,46 @@ export function Welcome({ onEnter }: { onEnter: () => void }) {
         <span aria-hidden="true" className="scan-line pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
 
         <motion.div variants={container} initial="hidden" animate="show" className="relative flex flex-col items-center">
-          <motion.p variants={line} className="flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.26em] text-accent-ink">
-            <motion.span aria-hidden="true" className="h-px w-10 origin-right bg-accent" initial={{ scaleX: reduce ? 1 : 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, delay: 0.5, ease: EASE }} />
-            Project makers
-            <motion.span aria-hidden="true" className="h-px w-10 origin-left bg-accent" initial={{ scaleX: reduce ? 1 : 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.9, delay: 0.5, ease: EASE }} />
+          <motion.div variants={line} className="inline-flex items-center gap-2 rounded-full bg-accent/8 px-5 py-2 text-sm font-medium text-accent-ink">
+            <span>MediBayes</span>
+            <span className="text-accent/40">·</span>
+            <span>Clinical Blueprint</span>
+          </motion.div>
+
+          <motion.p variants={line} className="mt-8 text-sm font-semibold uppercase tracking-[0.14em] text-body">
+            Project Makers
           </motion.p>
-          <motion.h1 variants={line} className="mt-6 max-w-[16ch] font-display text-[clamp(2.4rem,6.4vw,4.25rem)] font-semibold leading-[1.04] text-ink">
+
+          <motion.h1 variants={line} className="mt-3 max-w-[18ch] font-display text-[clamp(2.25rem,5.5vw,3.5rem)] font-bold leading-[1.1] text-ink">
             Mourad, Mostafa, Saber and Moumen Mesbah
           </motion.h1>
-          <motion.p variants={line} className="mt-8 font-display text-2xl font-semibold text-ink">
-            Group 1 AI
-          </motion.p>
-          <motion.p variants={line} className="mt-2 text-xl text-body">
-            Supervised by Professor Radouane Baghiani
-          </motion.p>
-          <motion.div variants={line} className="mt-10 flex flex-col items-center gap-3">
-            <Button size="lg" onClick={enter} icon={<ArrowRight size={22} />} autoFocus>
+
+          <motion.div variants={line} className="mt-8 flex flex-col items-center gap-1">
+            <p className="font-display text-xl font-semibold text-ink">
+              Group 1 AI
+            </p>
+            <p className="text-base text-body">
+              Supervised by Professor Radouane Baghiani
+            </p>
+          </motion.div>
+
+          <motion.div variants={line} className="mt-10 flex flex-col items-center gap-4">
+            <Button size="lg" onClick={enter} icon={<ArrowRight size={20} />} autoFocus>
               Enter
             </Button>
-            <span className="text-sm text-body">Continues on its own in a few seconds</span>
+            <span className="text-sm text-body/70">Continuing automatically</span>
           </motion.div>
         </motion.div>
 
-        <motion.span
-          aria-hidden="true"
-          className="absolute bottom-0 left-0 h-[3px] w-full origin-left bg-accent"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: AUTO_MS / 1000, ease: "linear" }}
-        />
+        <div className="absolute bottom-0 left-0 h-1 w-full overflow-hidden">
+          <motion.span
+            aria-hidden="true"
+            className="absolute inset-y-0 left-0 w-full origin-left bg-accent"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: AUTO_MS / 1000, ease: "linear" }}
+          />
+        </div>
       </motion.div>
     </motion.div>
   );

@@ -50,13 +50,35 @@ export function HistoryChart({ points, final }: { points: HistoryPoint[]; final:
     ...Object.fromEntries(ids.map((id) => [id, Number((p.posterior[id] * 100).toFixed(2))])),
   }));
   const last = data.length - 1;
+  // Pre-compute non-overlapping vertical offsets for end-of-line labels.
+  const labelOffsetById = (() => {
+    const plotH = 258;
+    const minGapPx = 18;
+    const candidates = ids
+      .map((id) => ({ id, p: (final.find((r) => r.id === id)?.p ?? 0) * 100 }))
+      .filter((c) => c.p >= 2.5)
+      .map((c) => {
+        const rawY = 16 + ((100 - c.p) / 100) * plotH;
+        const targetY = c.p > 88 ? rawY + 18 : rawY - 10;
+        return { ...c, rawY, y: Math.max(16, Math.min(256, targetY)) };
+      })
+      .sort((a, b) => a.y - b.y);
+    for (let i = 1; i < candidates.length; i++) {
+      if (candidates[i].y - candidates[i - 1].y < minGapPx) {
+        candidates[i].y = candidates[i - 1].y + minGapPx;
+      }
+    }
+    return Object.fromEntries(candidates.map((c) => [c.id, c.y - c.rawY])) as Partial<Record<DiseaseId, number>>;
+  })();
+
   const endLabel = (id: DiseaseId) =>
     function EndLabel({ x, y, index, value }: LabelProps) {
       if (Number(index) !== last || x === undefined || y === undefined || value === undefined) return <g />;
       const v = Number(value);
       if (v < 2.5) return <g />;
+      const dy = labelOffsetById[id] ?? -12;
       return (
-        <text x={Number(x) - 10} y={Number(y) - 12} textAnchor="end" fontSize={13} fontWeight={700} fill={DISEASE_COLORS[id].ink} stroke="#ffffff" strokeWidth={4} strokeLinejoin="round" paintOrder="stroke">
+        <text x={Number(x) - 10} y={Number(y) + dy} textAnchor="end" fontSize={13} fontWeight={700} fill={DISEASE_COLORS[id].ink} stroke="#ffffff" strokeWidth={4} strokeLinejoin="round" paintOrder="stroke">
           {diseaseName(id)} {Math.round(v)}%
         </text>
       );

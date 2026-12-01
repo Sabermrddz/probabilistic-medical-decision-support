@@ -30,22 +30,22 @@ export function Heatmap() {
 
   return (
     <div>
-      <div className="scroll-thin max-h-[680px] overflow-auto rounded-card border border-line bg-white" tabIndex={0} role="region" aria-label="Likelihood heatmap, scrollable">
-        <table className="border-separate border-spacing-0">
+      <div className="scroll-thin overflow-x-auto rounded-card border border-line bg-white" role="region" aria-label="Likelihood heatmap">
+        <table className="w-full min-w-[860px] table-fixed border-separate border-spacing-0">
           <thead>
             <tr>
-              <th className="sticky left-0 top-0 z-30 min-w-[200px] border-b border-r border-line bg-white px-3 py-3 text-left text-sm font-bold text-ink">Symptom ↓ · Condition →</th>
+              <th className="w-[14%] border-b border-r border-line bg-white px-2 py-3 text-left text-xs font-bold text-ink md:px-3 md:text-sm">Symptom ↓ · Condition →</th>
               {DISEASE_IDS.map((d) => (
-                <th key={d} className={cn("sticky top-0 z-20 min-w-[96px] border-b border-line bg-white px-2 pb-2 pt-0 text-center text-sm font-bold text-ink", active?.d === d && "bg-accent-soft")}>
+                <th key={d} className={cn("relative border-b border-line bg-white px-0.5 pb-2 pt-0 text-center text-[11px] font-bold leading-tight text-ink transition-all md:px-1 md:text-xs", active?.d === d && "z-20 bg-accent-soft ring-2 ring-inset ring-accent shadow-[0_-6px_16px_-8px_rgba(37,99,235,.7)]")}>
                   <span className="mb-2 block h-1.5 rounded-b-full" style={{ backgroundColor: DISEASE_COLORS[d].base }} aria-hidden="true" />
                   <DiseaseHint id={d} />
                 </th>
               ))}
             </tr>
             <tr>
-              <th className="sticky left-0 z-20 border-b border-r border-line bg-[#F3F8FF] px-3 py-2 text-left text-sm font-bold text-ink">Prior P(D)</th>
+              <th className="w-[14%] border-b border-r border-line bg-[#F3F8FF] px-2 py-2 text-left text-xs font-bold text-ink md:px-3 md:text-sm">Prior P(D)</th>
               {DISEASE_IDS.map((d) => (
-                <td key={d} className="border-b border-line bg-[#F3F8FF] px-2 py-2 text-center">
+                <td key={d} className={cn("border-b border-line bg-[#F3F8FF] px-2 py-2 text-center transition-all", active?.d === d && "z-20 bg-accent-soft ring-2 ring-inset ring-accent")}>
                   <span className="num text-sm font-bold text-ink">{RAW_MODEL.priors[d].value.toFixed(3)}</span>
                 </td>
               ))}
@@ -54,7 +54,7 @@ export function Heatmap() {
           <tbody>
             {BODY_SYSTEM_IDS.flatMap((sys) => [
               <tr key={`h-${sys}`}>
-                <th colSpan={DISEASE_IDS.length + 1} scope="colgroup" className="sticky left-0 border-b border-line bg-[#EEF4FF] px-3 py-2 text-left text-sm font-bold text-ink">
+                <th colSpan={DISEASE_IDS.length + 1} scope="colgroup" className="border-b border-line bg-[#EEF4FF] px-3 py-1.5 text-left text-sm font-bold text-ink">
                   <span className="flex items-center gap-2">
                     <span className="grid h-6 w-6 place-items-center rounded-full text-white" style={{ backgroundColor: SYSTEM_COLORS[sys] }}>
                       <SystemIcon system={sys} size={14} />
@@ -65,21 +65,23 @@ export function Heatmap() {
               </tr>,
               ...SYMPTOMS_BY_SYSTEM[sys].map((s) => (
                 <tr key={s}>
-                  <th scope="row" className={cn("sticky left-0 z-10 border-b border-r border-line bg-white px-3 py-1.5 text-left text-base font-semibold text-ink", active?.s === s && "bg-accent-soft")}>
+                  <th scope="row" className={cn("relative w-[14%] border-b border-r border-line bg-white px-2 py-1 text-left text-xs font-semibold leading-tight text-ink transition-all md:px-3 md:text-sm", active?.s === s && "z-20 bg-accent-soft ring-2 ring-inset ring-accent shadow-[6px_0_16px_-10px_rgba(37,99,235,.75)]")}>
                     <SymptomHint id={s} />
                   </th>
                   {DISEASE_IDS.map((d) => {
                     const v = RAW_MODEL.likelihoods[d][s].value;
                     const on = active?.d === d && active.s === s;
+                    const inRow = active?.s === s;
+                    const inColumn = active?.d === d;
                     return (
-                      <td key={d} className="border-b border-line/60 p-0">
+                      <td key={d} className={cn("border-b border-r border-line/60 p-0 transition-all last:border-r-0", (inRow || inColumn) && "relative ring-1 ring-inset ring-accent/70", inRow && inColumn && "ring-accent")}>
                         <button
                           type="button"
                           onMouseEnter={() => setActive({ d, s })}
                           onFocus={() => setActive({ d, s })}
                           onClick={() => setActive({ d, s })}
                           aria-label={`${symptomName(s)} given ${diseaseName(d)}: ${v.toFixed(2)}`}
-                          className={cn("num block h-10 w-full text-sm font-bold outline-none transition-[box-shadow] focus-visible:z-10 focus-visible:ring-4 focus-visible:ring-accent/70", on && "relative z-10 ring-[3px] ring-ink")}
+                          className={cn("num block h-8 w-full text-xs font-bold outline-none transition-all md:text-sm", (inRow || inColumn) && "brightness-[1.04] saturate-[1.08]", on && "relative z-30 h-10 scale-[1.12] rounded-[8px] ring-4 ring-white shadow-[0_8px_18px_-6px_rgba(15,23,42,.65),0_0_0_2px_rgba(15,23,42,.9)]")}
                           style={{ backgroundColor: heatColor(v), color: heatTextColor(v) }}
                         >
                           {v.toFixed(2)}
@@ -97,12 +99,12 @@ export function Heatmap() {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
         <div className="min-h-[52px]" aria-live="polite">
           {active && cell ? (
-            <>
+            <div className="rounded-[12px] border-2 border-accent/30 bg-accent-soft px-4 py-2.5 shadow-[0_8px_18px_-14px_rgba(37,99,235,.8)]">
               <p className="text-base font-semibold text-ink">
                 P(<SymptomHint id={active.s} /> | <DiseaseHint id={active.d} />) = <span className="num">{cell.value.toFixed(2)}</span>
               </p>
               <SourceLine source={cell.source} isAssumed={cell.isAssumed} />
-            </>
+            </div>
           ) : (
             <p className="text-base text-body">Hover or focus a cell to see its value and where it comes from.</p>
           )}

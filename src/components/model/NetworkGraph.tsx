@@ -135,9 +135,10 @@ export function NetworkGraph() {
 
   return (
     <div>
-      <div className="scroll-thin overflow-x-auto rounded-card border border-line bg-white" tabIndex={0} role="region" aria-label="Bayesian network graph, scrollable">
-        <div className="relative mx-auto" style={{ width: W, height: H }}>
-          <svg width={W} height={H} className="absolute inset-0" aria-hidden="true">
+      <div className="rounded-card border border-line bg-white" role="region" aria-label="Bayesian network graph">
+        <div className="scroll-thin overflow-x-auto">
+          <div className="relative mx-auto aspect-[1100/590] w-full min-w-[860px] max-w-[1380px]">
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" aria-hidden="true">
             <defs>
               <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M0 0 10 5 0 10z" fill="#7C8DB5" />
@@ -174,11 +175,11 @@ export function NetworkGraph() {
               onBlur={() => setHover(null)}
               onClick={(e) => setOpen({ node: { kind: "risk", id: r.id }, el: e.currentTarget })}
               aria-label={`${RAW_MODEL.riskFactors[r.id].label}: open its probability table`}
-              className="absolute grid h-14 w-[148px] -translate-x-1/2 -translate-y-1/2 place-content-center rounded-card border-2 border-[#C4B5FD] bg-[#F5F0FF] text-center shadow-card outline-none transition-transform hover:-translate-y-[calc(50%+2px)] focus-visible:ring-4 focus-visible:ring-accent/60"
-              style={{ left: r.x, top: r.y }}
+              className="absolute grid h-[9.5%] w-[13.45%] -translate-x-1/2 -translate-y-1/2 place-content-center rounded-card border-2 border-[#C4B5FD] bg-[#F5F0FF] px-1 text-center shadow-card outline-none transition-transform hover:-translate-y-[calc(50%+2px)] focus-visible:ring-4 focus-visible:ring-accent/60"
+              style={{ left: `${(r.x / W) * 100}%`, top: `${(r.y / H) * 100}%` }}
             >
-              <span className="text-base font-bold leading-5 text-[#4C1D95]">{RAW_MODEL.riskFactors[r.id].label}</span>
-              <span className="text-[13px] leading-4 text-[#4C1D95]">{RISK_STATES[r.id].length} states</span>
+              <span className="text-xs font-bold leading-4 text-[#4C1D95] md:text-base md:leading-5">{RAW_MODEL.riskFactors[r.id].label}</span>
+              <span className="text-[10px] leading-3 text-[#4C1D95] md:text-[13px] md:leading-4">{RISK_STATES[r.id].length} states</span>
             </button>
           ))}
 
@@ -190,16 +191,16 @@ export function NetworkGraph() {
             onBlur={() => setHover(null)}
             onClick={(e) => setOpen({ node: { kind: "disease" }, el: e.currentTarget })}
             aria-label="Disease node: open its probability table"
-            className="absolute grid h-[88px] w-[250px] -translate-x-1/2 -translate-y-1/2 place-content-center rounded-panel border-2 border-accent bg-white text-center shadow-lift outline-none focus-visible:ring-4 focus-visible:ring-accent/60"
-            style={{ left: DISEASE.x, top: DISEASE.y }}
+            className="absolute grid h-[15%] w-[22.7%] -translate-x-1/2 -translate-y-1/2 place-content-center rounded-panel border-2 border-accent bg-white text-center shadow-lift outline-none focus-visible:ring-4 focus-visible:ring-accent/60"
+            style={{ left: `${(DISEASE.x / W) * 100}%`, top: `${(DISEASE.y / H) * 100}%` }}
           >
-            <span className="font-display text-2xl font-semibold text-ink">Disease</span>
+            <span className="font-display text-xl font-semibold text-ink md:text-2xl">Disease</span>
             <span className="mt-1 flex justify-center gap-1" aria-hidden="true">
               {DISEASE_IDS.map((d) => (
-                <span key={d} className="h-3 w-3 rounded-full" style={{ backgroundColor: DISEASE_COLORS[d].base }} />
+                <span key={d} className="h-2 w-2 rounded-full md:h-3 md:w-3" style={{ backgroundColor: DISEASE_COLORS[d].base }} />
               ))}
             </span>
-            <span className="text-[13px] leading-5 text-body">11 states · parents: 6 risk factors</span>
+            <span className="text-[10px] leading-4 text-body md:text-[13px] md:leading-5">11 states · 6 risk factors</span>
           </button>
 
           {symptoms.map((s) => (
@@ -207,11 +208,11 @@ export function NetworkGraph() {
               key={s.id}
               onMouseEnter={() => setHover(s.id)}
               onMouseLeave={() => setHover(null)}
-              className={cn("absolute flex h-[46px] w-[132px] -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 rounded-control border bg-white px-2 shadow-card", isLit(s.id) ? "border-accent" : "border-line-strong")}
-              style={{ left: s.x, top: s.y }}
+              className={cn("absolute flex h-[7.8%] w-[12%] -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-control border bg-white px-1.5 shadow-card md:gap-1.5 md:px-2", isLit(s.id) ? "border-accent" : "border-line-strong")}
+              style={{ left: `${(s.x / W) * 100}%`, top: `${(s.y / H) * 100}%` }}
             >
-              <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: SYSTEM_COLORS[SYMPTOM_SYSTEM[s.id]] }} aria-hidden="true" />
-              <span className="min-w-0 flex-1 text-[13px] font-semibold leading-[15px] text-ink">
+              <span className="h-2 w-2 shrink-0 rounded-full md:h-2.5 md:w-2.5" style={{ backgroundColor: SYSTEM_COLORS[SYMPTOM_SYSTEM[s.id]] }} aria-hidden="true" />
+              <span className="min-w-0 flex-1 text-[9px] font-semibold leading-[11px] text-ink md:text-[13px] md:leading-[15px]">
                 <SymptomHint id={s.id} />
               </span>
               <button
@@ -226,8 +227,9 @@ export function NetworkGraph() {
               </button>
             </div>
           ))}
-          <p className="absolute bottom-2 left-3 rounded-chip bg-white/90 px-2 py-1 text-sm text-body">Arrows point from parent to child. Select a node to see its table.</p>
         </div>
+        </div>
+        <p className="border-t border-line bg-mist/60 px-4 py-2 text-sm text-body">Arrows point from parent to child. Select a node to see its table.</p>
       </div>
 
       <NodePopover
