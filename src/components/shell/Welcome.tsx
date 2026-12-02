@@ -71,7 +71,7 @@ export function Welcome({ onEnter }: { onEnter: () => void }) {
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Welcome to MediBayes"
+      aria-label="Welcome to MEDBAYES"
       className="welcome-root blueprint-surface fixed inset-0 z-[100] grid place-items-center overflow-y-auto px-4 py-8"
       initial={false}
       exit={{ clipPath: "inset(0 0 100% 0)", transition: { duration: reduce ? 0.01 : 0.95, ease: [0.76, 0, 0.24, 1] } }}
@@ -86,7 +86,7 @@ export function Welcome({ onEnter }: { onEnter: () => void }) {
 
         <motion.div variants={container} initial="hidden" animate="show" className="relative flex flex-col items-center">
           <motion.div variants={line} className="inline-flex items-center gap-2 rounded-full bg-accent/8 px-5 py-2 text-sm font-medium text-accent-ink">
-            <span>MediBayes</span>
+            <span>MEDBAYES</span>
             <span className="text-accent/40">·</span>
             <span>Clinical Blueprint</span>
           </motion.div>

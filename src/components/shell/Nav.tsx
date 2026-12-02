@@ -11,7 +11,6 @@ const LINKS = [
   { href: "/", label: "Home" },
   { href: "/diagnosis", label: "Diagnosis" },
   { href: "/model", label: "Model" },
-  { href: "/sensitivity", label: "Sensitivity" },
   { href: "/patients", label: "Test patients" },
   { href: "/methods", label: "Methods" },
 ] as const;
@@ -21,7 +20,7 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 md:px-6">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-1 rounded-panel border border-line bg-white/90 px-3 py-2 shadow-card backdrop-blur-md md:flex-row md:items-center md:justify-between md:px-4">
-        <Link href="/" className="flex items-center gap-3 rounded-control px-2 py-1 outline-none focus-visible:outline-[3px] focus-visible:outline-accent/60" aria-label="MediBayes home">
+        <Link href="/" className="flex items-center gap-3 rounded-control px-2 py-1 outline-none focus-visible:outline-[3px] focus-visible:outline-accent/60" aria-label="MEDBAYES home">
           <LogoMark size={36} />
           <span className="font-display text-2xl font-semibold tracking-tight text-ink">
             Medi<span className="text-accent">Bayes</span>

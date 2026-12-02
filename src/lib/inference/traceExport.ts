@@ -16,7 +16,7 @@ function assignmentLabel(a: Record<RiskFactorId, string>): string {
 /** Plain Markdown (with ASCII math) of every operation in the trace, for copy / download. */
 export function traceToMarkdown(trace: Trace): string {
   const L: string[] = [];
-  L.push(`# MediBayes — math breakdown (${METHOD_LABEL[trace.method]})`, "");
+  L.push(`# MEDBAYES — math breakdown (${METHOD_LABEL[trace.method]})`, "");
   L.push("## Evidence", "");
   L.push("Risk profile: " + trace.profile.map((p) => `${p.factor}: ${stateLabel(p.factor, p.state)}`).join("; "));
   L.push("Observed symptoms: " + (trace.observed.length ? trace.observed.map((o) => `${symptomName(o.symptom)} (${o.state})`).join(", ") : "none"));

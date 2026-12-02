@@ -38,7 +38,7 @@ const SOURCES = {
   census: src("Age and sex composition of the population", "US Census Bureau", "https://www.census.gov/topics/population/age-and-sex.html"),
   "cdc-nhanes": src("Adult obesity facts (BMI distribution)", "CDC / NCHS", "https://www.cdc.gov/obesity/data/adult.html"),
   calendar: src("Four equal seasons", "Calendar", "https://www.timeanddate.com/calendar/aboutseasons.html"),
-  "expert-estimate": src("Working estimate pending a local data source", "MediBayes", null),
+  "expert-estimate": src("Working estimate pending a local data source", "MEDBAYES", null),
 };
 
 // ---- Priors: P(D) for a person presenting with respiratory/GI/neurological complaints -----------------
@@ -206,7 +206,7 @@ const cptInteractions = INTERACTIONS.map(([disease, when, m]) => ({ disease, whe
 
 const model = {
   version: "1.0.0",
-  description: "Priors, 11x21 likelihoods, risk multipliers and joint-CPT interactions for MediBayes.",
+  description: "Priors, 11x21 likelihoods, risk multipliers and joint-CPT interactions for MEDBAYES.",
   sources: SOURCES,
   priors,
   likelihoods,

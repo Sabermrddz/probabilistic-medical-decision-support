@@ -1,4 +1,4 @@
-# MediBayes User Guide
+# MEDBAYES User Guide
 ## Complete Guide for Understanding and Presenting the Project
 
 ---
@@ -17,7 +17,7 @@
 
 ## Project Overview
 
-**MediBayes** is a medical decision-support application that uses Bayesian statistics to rank 10 common medical conditions based on patient symptoms and risk factors.
+**MEDBAYES** is a medical decision-support application that uses Bayesian statistics to rank 10 common medical conditions based on patient symptoms and risk factors.
 
 ### Key Features:
 - **Two inference methods**: Naive Bayes and Bayesian Network
@@ -38,7 +38,7 @@ Given a patient's profile and symptoms, calculate the probability of each diseas
 When you first open the application, you see:
 
 ```
-MediBayes · Clinical Blueprint
+MEDBAYES · Clinical Blueprint
 
 PROJECT MAKERS
 Mourad, Mostafa, Saber and Moumen Mesbah
@@ -579,7 +579,7 @@ Detailed explanation of both algorithms with:
 ### Suggested Presentation Flow:
 
 #### 1. Introduction (2-3 minutes)
-"MediBayes is a Bayesian decision support system that ranks medical conditions based on symptoms and risk factors. It demonstrates two classical inference methods: Naive Bayes and Bayesian Networks."
+"MEDBAYES is a Bayesian decision support system that ranks medical conditions based on symptoms and risk factors. It demonstrates two classical inference methods: Naive Bayes and Bayesian Networks."
 
 **Show**: Welcome screen → Home page
 
@@ -657,7 +657,7 @@ Walk through one disease calculation.
 
 #### 8. Conclusion & Q&A (2-3 minutes)
 
-"MediBayes demonstrates:
+"MEDBAYES demonstrates:
 ✓ Practical Bayesian inference
 ✓ Two classical algorithms
 ✓ Real medical reasoning
@@ -731,7 +731,7 @@ A: "It's a simplified model for education. Real diagnostic systems use more dise
 
 ## Summary
 
-**MediBayes teaches**:
+**MEDBAYES teaches**:
 1. Bayesian probability theory
 2. Medical diagnostic reasoning  
 3. Algorithm comparison
@@ -762,6 +762,6 @@ Everything else is implementation detail.
 
 ---
 
-*Document created for MediBayes v1.0*  
+*Document created for MEDBAYES v1.0*  
 *Group 1 AI: Mourad, Mostafa, Saber, and Moumen Mesbah*  
 *Supervised by Professor Radouane Baghiani*

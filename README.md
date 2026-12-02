@@ -1,4 +1,4 @@
-# MediBayes
+# MEDBAYES
 
 A medical decision-support app that ranks ten common conditions from symptoms and risk factors using **exactly two methods**: **Naive Bayes** and a **Bayesian network**. It runs entirely in the browser (pure TypeScript inference), shows every multiplication behind a result, and explains every symptom and condition name on hover.
 
@@ -12,7 +12,6 @@ Design concept: "clinical blueprint" — calm, precise, scientific. See [`docs/d
 | `/` | Home with an animated 3D body (lazy-loaded; SVG fallback on mobile / no WebGL). Hotspots filter the symptom picker. |
 | `/diagnosis` | Wizard: profile → symptoms → results (ranked bars, donut, history chart, "why this result", best next question, decision support, method comparison, math breakdown). |
 | `/model` | Model explorer: P(symptom \| disease) heatmap and an interactive Bayesian-network graph with CPT popovers. |
-| `/sensitivity` | Sliders for priors and one likelihood, with a live posterior and a sweep chart. |
 | `/patients` | Three test patients (mild, classic, ambiguous) with results from both methods, the math breakdown and PNG / PDF export. |
 | `/methods` | Both methods in plain English: animated KaTeX formulas, worked examples with real numbers, sources. |
 
@@ -45,7 +44,7 @@ src/
     charts/               PosteriorBars, DonutChart, HistoryChart (Recharts), WhyPanel, ComparisonView
     model/                Heatmap, NetworkGraph
     methods/              AnimatedFormula, MethodBlocks, MethodsView
-    sensitivity/ patients/
+    patients/
     hint/                 TermHint (every symptom / disease name), HintHost (single portal), cards
     ui/                   Panel, Button (magnetic, ripple, loading, success), SlidingToggle, Tabs, ...
   lib/

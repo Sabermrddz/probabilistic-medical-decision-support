@@ -74,7 +74,6 @@ export function LiveResultPanel({ evidence, method, onMethodChange, note, action
   const answered = result.observed.length;
   const leader = rows[0];
   const runnerUp = rows[1];
-  const gap = leader && runnerUp ? leader.p - runnerUp.p : 0;
 
   const chartData: ChartDatum[] = rows.map((r) => ({
     id: r.id,
@@ -236,15 +235,6 @@ export function LiveResultPanel({ evidence, method, onMethodChange, note, action
           </ResponsiveContainer>
         </div>
       </div>
-
-      {leader && runnerUp && (
-        <div className="mt-4 flex items-center justify-between rounded-card border border-line bg-mist/70 px-4 py-2.5">
-          <span className="text-sm font-semibold text-ink">Lead over #2</span>
-          <span className="num rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-accent-ink ring-1 ring-line-strong">
-            +{(gap * 100).toFixed(1)} pp
-          </span>
-        </div>
-      )}
 
       {actions && <div className="mt-4 border-t border-line pt-4">{actions}</div>}
     </Panel>

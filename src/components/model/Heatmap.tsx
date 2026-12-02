@@ -34,7 +34,7 @@ export function Heatmap() {
         <table className="w-full min-w-[860px] table-fixed border-separate border-spacing-0">
           <thead>
             <tr>
-              <th className="w-[14%] border-b border-r border-line bg-white px-2 py-3 text-left text-xs font-bold text-ink md:px-3 md:text-sm">Symptom ↓ · Condition →</th>
+              <th className="w-[14%] border-b border-r border-line bg-white px-2 py-3 text-left text-xs font-bold text-ink md:px-3 md:text-sm">Symptom ↓ · Diseases →</th>
               {DISEASE_IDS.map((d) => (
                 <th key={d} className={cn("relative border-b border-line bg-white px-0.5 pb-2 pt-0 text-center text-[11px] font-bold leading-tight text-ink transition-all md:px-1 md:text-xs", active?.d === d && "z-20 bg-accent-soft ring-2 ring-inset ring-accent shadow-[0_-6px_16px_-8px_rgba(37,99,235,.7)]")}>
                   <span className="mb-2 block h-1.5 rounded-b-full" style={{ backgroundColor: DISEASE_COLORS[d].base }} aria-hidden="true" />

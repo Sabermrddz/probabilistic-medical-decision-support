@@ -16,7 +16,7 @@ import { LiveResultPanel } from "./LiveResultPanel";
 const NOT_SURE = "not-sure";
 
 const FACTOR_EXPLANATIONS: Partial<Record<RiskFactorId, string>> = {
-  bmi: "weight (kg) ÷ height² (m²). Under 25 healthy · 25–29.9 overweight · 30+ obese · mainly shifts type 2 diabetes risk.",
+  bmi: "A measure of body weight relative to height.",
 };
 
 const RISK_IMPACT_HINTS: Record<RiskFactorId, Record<string, { short: string; diseases?: DiseaseId[] }>> = {
@@ -129,9 +129,9 @@ function FactorRow<F extends RiskFactorId>({ factor }: { factor: F }) {
                   {impact && (
                     <p className="mt-0.5 text-sm text-body">
                       P({diseaseName(impact.disease)}):{" "}
-                      <span className="num font-semibold text-ink">{(impact.before * 100).toFixed(1)}%</span>
+                      <span className="num font-semibold text-ink">{impact.before.toFixed(3)}</span>
                       <span aria-hidden="true"> → </span>
-                      <span className="num font-semibold text-ink">{(impact.after * 100).toFixed(1)}%</span>.
+                      <span className="num font-semibold text-ink">{impact.after.toFixed(3)}</span>
                     </p>
                   )}
                 </div>

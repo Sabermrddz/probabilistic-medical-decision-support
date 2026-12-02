@@ -64,16 +64,3 @@ export function provenanceStats(raw: RawModel = RAW_MODEL): ProvenanceStats {
   for (const i of raw.cptInteractions) count(i.multiplier.isAssumed);
   return { total: published + estimated, published, estimated };
 }
-
-/** Return a copy of the model with edited priors and/or one edited likelihood (Sensitivity page). */
-export function withOverrides(
-  model: Model,
-  overrides: { prior?: Record<DiseaseId, number>; likelihood?: { disease: DiseaseId; symptom: SymptomId; value: number } },
-): Model {
-  const likelihood = { ...model.likelihood };
-  if (overrides.likelihood) {
-    const { disease, symptom, value } = overrides.likelihood;
-    likelihood[disease] = { ...likelihood[disease], [symptom]: value };
-  }
-  return { ...model, prior: overrides.prior ?? model.prior, likelihood };
-}

@@ -1,6 +1,6 @@
-# MediBayes design system — "clinical blueprint"
+# MEDBAYES design system — "clinical blueprint"
 
-MediBayes is a decision-support tool, so the interface behaves like a well-kept drawing sheet: calm,
+MEDBAYES is a decision-support tool, so the interface behaves like a well-kept drawing sheet: calm,
 exact, annotated. Everything that carries meaning sits on a white or frosted panel; the blueprint grid
 is only ever the backdrop.
 

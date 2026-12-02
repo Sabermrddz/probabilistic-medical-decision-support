@@ -10,6 +10,7 @@ import { NetworkGraph } from "./NetworkGraph";
 
 export function ModelExplorer() {
   const stats = provenanceStats();
+  
   const profileExample = useMemo(() => {
     const symptoms = emptyEvidence();
     const unknownProfile = emptyProfile();
@@ -30,9 +31,26 @@ export function ModelExplorer() {
       <Panel className="p-7 md:p-10">
         <p className="text-sm font-semibold uppercase tracking-[0.12em] text-accent-ink">Model explorer</p>
         <h1 className="mt-1 max-w-[22ch] text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold">What the model believes, cell by cell</h1>
-        <p className="mt-4 max-w-[62ch] text-lg text-ink">
-          Eleven outcomes, twenty-one symptoms and six risk factors. All <span className="num font-semibold">{stats.total}</span> values live in <code className="num rounded bg-mist px-1.5 py-0.5 text-base">model.json</code> and are validated on load.
-        </p>
+        <div className="mt-4 max-w-[72ch] space-y-3">
+          <p className="text-lg font-semibold text-ink">The model requires three types of probability data:</p>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-card border border-line bg-gradient-to-br from-blue-50 to-white p-4">
+              <p className="num text-sm font-bold text-blue-700">P(Disease)</p>
+              <p className="mt-1 text-sm text-body">Prior probability of each disease</p>
+              <p className="mt-2 text-xs text-muted">11 values</p>
+            </div>
+            <div className="rounded-card border border-line bg-gradient-to-br from-teal-50 to-white p-4">
+              <p className="num text-sm font-bold text-teal-700">P(Symptom | Disease)</p>
+              <p className="mt-1 text-sm text-body">Likelihood of symptoms given disease</p>
+              <p className="mt-2 text-xs text-muted">231 values (11×21)</p>
+            </div>
+            <div className="rounded-card border border-line bg-gradient-to-br from-amber-50 to-white p-4">
+              <p className="num text-sm font-bold text-amber-700">P(Risk | Disease)</p>
+              <p className="mt-1 text-sm text-body">Risk factor multipliers for each disease</p>
+              <p className="mt-2 text-xs text-muted">176 values (11×16)</p>
+            </div>
+          </div>
+        </div>
       </Panel>
 
       <Panel className="p-5 md:p-6">
@@ -40,7 +58,7 @@ export function ModelExplorer() {
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.12em] text-accent-ink">Patient profile data</p>
             <h2 className="mt-1 font-display text-2xl font-semibold text-ink">Population weights</h2>
-            <p className="mt-1 text-base leading-6 text-body">When a risk factor is unknown, the model uses these population averages.</p>
+            <p className="mt-1 text-base leading-6 text-body">Population share for each profile value.</p>
           </div>
 
           {/* Colorful table format */}

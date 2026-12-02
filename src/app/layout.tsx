@@ -8,7 +8,7 @@ import "./globals.css";
 import { AppShell } from "@/components/shell/AppShell";
 
 export const metadata: Metadata = {
-  title: { default: "MediBayes — Bayesian decision support", template: "%s · MediBayes" },
+  title: { default: "MEDBAYES — Bayesian decision support", template: "%s · MEDBAYES" },
   description: "Rank ten common conditions from symptoms with Naive Bayes and a Bayesian network, and see every multiplication behind the result.",
 };
 

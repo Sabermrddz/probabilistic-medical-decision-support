@@ -1,6 +1,6 @@
 {
  "version": "1.0.0",
- "description": "Priors, 11x21 likelihoods, risk multipliers and joint-CPT interactions for MediBayes.",
+ "description": "Priors, 11x21 likelihoods, risk multipliers and joint-CPT interactions for MEDBAYES.",
  "sources": {
   "cdc-flu": {
    "label": "Influenza signs and symptoms",
@@ -104,7 +104,7 @@
   },
   "expert-estimate": {
    "label": "Working estimate pending a local data source",
-   "publisher": "MediBayes",
+   "publisher": "MEDBAYES",
    "url": null
   }
  },
