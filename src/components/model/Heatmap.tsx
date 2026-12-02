@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DiseaseHint, SymptomHint } from "@/components/hint/TermHint";
+import { DiseaseHint, PriorHint, SymptomHint } from "@/components/hint/TermHint";
 import { SystemIcon } from "@/components/icons";
 import { DISEASE_COLORS, SYSTEM_COLORS, heatColor, heatTextColor } from "@/lib/colors";
 import { GLOSSARY, SYMPTOMS_BY_SYSTEM, diseaseName, symptomName } from "@/lib/glossary";
@@ -43,10 +43,12 @@ export function Heatmap() {
               ))}
             </tr>
             <tr>
-              <th className="w-[14%] border-b border-r border-line bg-[#F3F8FF] px-2 py-2 text-left text-xs font-bold text-ink md:px-3 md:text-sm">Prior P(D)</th>
+              <th className="w-[14%] border-b border-r border-[#FECACA] bg-[#FEF2F2] px-2 py-2 text-left text-xs font-bold text-[#991B1B] md:px-3 md:text-sm">
+                <PriorHint className="font-bold text-[#991B1B]">Prior</PriorHint> P(D)
+              </th>
               {DISEASE_IDS.map((d) => (
-                <td key={d} className={cn("border-b border-line bg-[#F3F8FF] px-2 py-2 text-center transition-all", active?.d === d && "z-20 bg-accent-soft ring-2 ring-inset ring-accent")}>
-                  <span className="num text-sm font-bold text-ink">{RAW_MODEL.priors[d].value.toFixed(3)}</span>
+                <td key={d} className={cn("border-b border-[#FECACA] bg-[#FEF2F2] px-2 py-2 text-center transition-all", active?.d === d && "z-20 bg-accent-soft ring-2 ring-inset ring-accent")}>
+                  <span className="num text-sm font-bold text-[#991B1B]">{RAW_MODEL.priors[d].value.toFixed(3)}</span>
                 </td>
               ))}
             </tr>

@@ -36,40 +36,44 @@ export function ModelExplorer() {
       </Panel>
 
       <Panel className="p-5 md:p-6">
-        <div className="grid gap-5 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="space-y-5">
+          <div>
             <p className="text-sm font-semibold uppercase tracking-[0.12em] text-accent-ink">Patient profile data</p>
             <h2 className="mt-1 font-display text-2xl font-semibold text-ink">Population weights</h2>
-            <p className="mt-1 text-sm leading-6 text-body">Model weights used when a profile fact is unknown.</p>
+            <p className="mt-1 text-base leading-6 text-body">When a risk factor is unknown, the model uses these population averages.</p>
           </div>
-          <div className="grid gap-x-5 gap-y-2 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
-            {RISK_FACTOR_IDS.map((factor) => {
-              const data = RAW_MODEL.riskFactors[factor];
-              return (
-                <div key={factor} className="min-w-0 border-b border-line/70 pb-2 last:border-b-0">
-                  <p className="text-sm font-semibold text-ink">{data.label}</p>
-                  <p className="text-sm leading-5 text-body">
-                    {data.states.map((state) => `${state.label} ${(data.population[state.id].value * 100).toFixed(0)}%`).join(" · ")}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-          <div className="border-t border-line pt-4 lg:col-span-12">
-            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-accent-ink">Example · no symptoms recorded</p>
-            <p className="mt-1 text-sm text-body">P(Pneumonia), no symptoms: all facts unknown, then age set to Older adult.</p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-card border border-line bg-mist p-3.5">
-                <p className="text-sm font-semibold text-ink">Naive Bayes</p>
-                <p className="mt-1 text-sm text-body">Known facts adjust priors; unknown facts are skipped.</p>
-                <p className="num mt-1 font-semibold text-ink">{(profileExample.naiveBayes.before * 100).toFixed(1)}% → {(profileExample.naiveBayes.after * 100).toFixed(1)}%</p>
-              </div>
-              <div className="rounded-card border border-line bg-mist p-3.5">
-                <p className="text-sm font-semibold text-ink">Bayesian network</p>
-                <p className="mt-1 text-sm text-body">Facts condition Disease; unknown facts are weighted by population, and combinations can interact.</p>
-                <p className="num mt-1 font-semibold text-ink">{(profileExample.bayesianNetwork.before * 100).toFixed(1)}% → {(profileExample.bayesianNetwork.after * 100).toFixed(1)}%</p>
-              </div>
-            </div>
+
+          {/* Colorful table format */}
+          <div className="overflow-x-auto rounded-card border border-line bg-gradient-to-br from-white to-[#F8FBFF]">
+            <table className="w-full border-collapse">
+              <thead>
+                <tr className="bg-gradient-to-r from-accent/10 to-accent/5">
+                  <th className="border-b-2 border-accent/20 px-4 py-3 text-left text-sm font-bold text-accent-ink">Risk Factor</th>
+                  <th className="border-b-2 border-accent/20 px-4 py-3 text-left text-sm font-bold text-accent-ink">Prior Probability</th>
+                </tr>
+              </thead>
+              <tbody>
+                {RISK_FACTOR_IDS.map((factor, idx) => {
+                  const data = RAW_MODEL.riskFactors[factor];
+                  const bgColor = idx % 2 === 0 ? "bg-white" : "bg-[#F6FAFF]";
+                  return (
+                    <tr key={factor} className={`${bgColor} transition-colors hover:bg-accent/5`}>
+                      <td className="border-b border-line/30 px-4 py-3.5 text-sm font-semibold text-ink">{data.label}</td>
+                      <td className="border-b border-line/30 px-4 py-3.5 text-sm text-body">
+                        {data.states.map((state, idx) => (
+                          <span key={state.id} className="inline-flex items-center">
+                            <span className="rounded-full bg-accent/10 px-2 py-0.5">
+                              <span className="num font-bold text-accent">P({state.label}) = {data.population[state.id].value.toFixed(2)}</span>
+                            </span>
+                            {idx < data.states.length - 1 && <span className="mx-1 text-muted">·</span>}
+                          </span>
+                        ))}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
       </Panel>

@@ -6,7 +6,7 @@ import { GridIcon } from "@/components/icons";
 import { NodePopover } from "@/components/ui/NodePopover";
 import { DISEASE_COLORS, SYSTEM_COLORS } from "@/lib/colors";
 import { GLOSSARY, symptomName } from "@/lib/glossary";
-import { DISEASE_IDS, RISK_FACTOR_IDS, RISK_STATES, SYMPTOM_IDS, SYMPTOM_SYSTEM, emptyEvidence, type RiskFactorId, type SymptomId } from "@/lib/ids";
+import { DISEASE_IDS, RISK_FACTOR_IDS, RISK_STATES, SYMPTOM_IDS, SYMPTOM_SYSTEM, emptyEvidence, emptyProfile, type Profile, type RiskFactorId, type SymptomId } from "@/lib/ids";
 import { infer } from "@/lib/inference";
 import { MODEL, RAW_MODEL } from "@/lib/model";
 import { cn } from "@/lib/utils";
@@ -36,38 +36,39 @@ function Bar({ value, color }: { value: number; color: string }) {
 
 function RiskCpt({ id }: { id: RiskFactorId }) {
   const meta = RAW_MODEL.riskFactors[id];
-  const effects = useMemo(() => {
-    const all = DISEASE_IDS.flatMap((d) => RISK_STATES[id].map((s) => ({ d, s, m: MODEL.multiplier[d][id][s] })));
-    return all.sort((a, b) => Math.abs(Math.log(b.m)) - Math.abs(Math.log(a.m))).slice(0, 4);
-  }, [id]);
-  const src = RAW_MODEL.riskFactors[id].population[RISK_STATES[id][0]];
+  const [state, setState] = useState<string>(RISK_STATES[id][0]);
+  const selected = meta.states.find((s) => s.id === state) ?? meta.states[0];
+  const result = useMemo(() => {
+    const profile = { ...emptyProfile(), [id]: state } as Profile;
+    return infer(MODEL, { symptoms: emptyEvidence(), profile }, "bayesian-network").ranking;
+  }, [id, state]);
+  const population = meta.population[selected.id];
+
   return (
     <div className="text-base text-ink">
-      <p className="text-sm font-semibold uppercase tracking-wide text-body">P({meta.label.toLowerCase()}) in the population</p>
-      <ul className="mt-2 space-y-2">
-        {meta.states.map((s) => (
-          <li key={s.id}>
-            <div className="flex justify-between text-base">
-              <span>{s.label}</span>
-              <span className="num font-semibold">{(meta.population[s.id].value * 100).toFixed(0)}%</span>
-            </div>
-            <Bar value={meta.population[s.id].value} color="#7C3AED" />
+      <label className="block text-sm font-semibold text-body">
+        {meta.label}
+        <select value={selected.id} onChange={(e) => setState(e.target.value)} className="mt-1 h-10 w-full rounded-control border border-line-strong bg-white px-3 text-base text-ink">
+          {meta.states.map((s) => (
+            <option key={s.id} value={s.id}>
+              {s.label} ({(meta.population[s.id].value * 100).toFixed(0)}% of population)
+            </option>
+          ))}
+        </select>
+      </label>
+      <p className="mb-1 mt-4 text-sm font-semibold text-body">P(Disease | {meta.label} = {selected.label})</p>
+      <ul className="scroll-thin max-h-64 space-y-1 overflow-y-auto">
+        {result.map((r) => (
+          <li key={r.id} className="flex justify-between gap-3 border-b border-line/70 py-1.5">
+            <span>{GLOSSARY.diseases[r.id].name}</span>
+            <span className="num font-semibold">{(r.p * 100).toFixed(1)}%</span>
           </li>
         ))}
       </ul>
-      <p className="mb-1 mt-4 text-sm font-semibold uppercase tracking-wide text-body">Strongest effects on the prior</p>
-      <ul className="space-y-1">
-        {effects.map((e) => (
-          <li key={`${e.d}-${e.s}`} className="text-base">
-            {meta.states.find((x) => x.id === e.s)?.label}: <DiseaseHint id={e.d} /> <span className="num font-semibold">×{e.m.toFixed(2)}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-3 text-sm text-body">Source: {RAW_MODEL.sources[src.source]?.publisher ?? src.source}</p>
+      <p className="mt-2 text-sm text-body">Other profile facts are averaged.</p>
     </div>
   );
 }
-
 function DiseaseCpt() {
   const profile = useApp((s) => s.profile);
   const known = RISK_FACTOR_IDS.filter((f) => profile[f]).length;
@@ -169,7 +170,10 @@ export function NetworkGraph() {
             <button
               key={r.id}
               type="button"
-              onMouseEnter={() => setHover(r.id)}
+              onMouseEnter={(e) => {
+                setHover(r.id);
+                setOpen({ node: { kind: "risk", id: r.id }, el: e.currentTarget });
+              }}
               onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(r.id)}
               onBlur={() => setHover(null)}
@@ -246,7 +250,7 @@ export function NetworkGraph() {
             : ""
         }
       >
-        {open?.node.kind === "risk" && <RiskCpt id={open.node.id} />}
+        {open?.node.kind === "risk" && <RiskCpt key={open.node.id} id={open.node.id} />}
         {open?.node.kind === "disease" && <DiseaseCpt />}
         {open?.node.kind === "symptom" && <SymptomCpt id={open.node.id} />}
       </NodePopover>

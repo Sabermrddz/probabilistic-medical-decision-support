@@ -36,3 +36,11 @@ export function DiseaseHint({ id, children, className }: { id: DiseaseId; childr
     </TermHint>
   );
 }
+
+export function PriorHint({ children, className }: { children?: ReactNode; className?: string }) {
+  return (
+    <span tabIndex={0} data-term="prior" className={cn("term", className)}>
+      {children ?? "Prior"}
+    </span>
+  );
+}

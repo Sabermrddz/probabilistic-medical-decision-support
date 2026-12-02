@@ -15,6 +15,10 @@ import { LiveResultPanel } from "./LiveResultPanel";
 
 const NOT_SURE = "not-sure";
 
+const FACTOR_EXPLANATIONS: Partial<Record<RiskFactorId, string>> = {
+  bmi: "weight (kg) ÷ height² (m²). Under 25 healthy · 25–29.9 overweight · 30+ obese · mainly shifts type 2 diabetes risk.",
+};
+
 const RISK_IMPACT_HINTS: Record<RiskFactorId, Record<string, { short: string; diseases?: DiseaseId[] }>> = {
   age: {
     child: { short: "Lower odds for age-related conditions", diseases: ["type-2-diabetes", "pneumonia"] },
@@ -55,6 +59,7 @@ function FactorRow<F extends RiskFactorId>({ factor }: { factor: F }) {
   const states: readonly RiskStateOf<F>[] = RISK_STATES[factor];
   const selected = meta.states.find((s) => s.id === value);
   const hint = value ? RISK_IMPACT_HINTS[factor][value] : null;
+  const explanation = FACTOR_EXPLANATIONS[factor];
 
   // Compare the selected profile with the same profile leaving this fact unknown.
   const impact = useMemo(() => {
@@ -75,7 +80,15 @@ function FactorRow<F extends RiskFactorId>({ factor }: { factor: F }) {
     <div className="border-b border-line py-5 last:border-b-0">
       <div className="grid gap-3 md:grid-cols-[180px_1fr] md:items-center">
         <div>
-          <p className="text-lg font-semibold text-ink">{meta.label}</p>
+          <p className="text-lg font-semibold text-ink">
+            {factor === "bmi" ? (
+              <span className="inline-block rounded-[6px] bg-[#CFFAFE] px-1.5 py-0.5 text-[#164E63] ring-1 ring-[#67E8F9]">
+                {meta.label}
+              </span>
+            ) : (
+              meta.label
+            )}
+          </p>
           <p className="min-h-6 text-base text-body">{selected ? selected.detail : "Left out of the calculation"}</p>
         </div>
         <SlidingToggle<string>
@@ -89,6 +102,11 @@ function FactorRow<F extends RiskFactorId>({ factor }: { factor: F }) {
             { value: NOT_SURE, label: "Not sure", thumb: "#DCE9FF", activeText: "#0F172A" },
           ]}
         />
+        {explanation && (
+          <p className="rounded-control border border-[#A5F3FC] bg-[#ECFEFF] px-3 py-2 text-sm text-[#155E75] md:col-start-2">
+            <span className="font-semibold text-[#164E63]">BMI:</span> {explanation}
+          </p>
+        )}
       </div>
 
       <AnimatePresence mode="wait">

@@ -5,9 +5,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isDiseaseId, isSymptomId, type DiseaseId, type SymptomId } from "@/lib/ids";
 import { motion as tokens } from "@/lib/tokens";
-import { DiseaseCard, SymptomCard } from "./HintCard";
+import { DiseaseCard, PriorCard, SymptomCard } from "./HintCard";
 
-type Active = { el: HTMLElement; term: { kind: "symptom"; id: SymptomId } | { kind: "disease"; id: DiseaseId } };
+type Term = { kind: "symptom"; id: SymptomId } | { kind: "disease"; id: DiseaseId } | { kind: "prior" };
+type Active = { el: HTMLElement; term: Term };
 
 const HINT_ID = "medibayes-hint";
 const OPEN_DELAY = tokens.hintDelayMs;
@@ -16,6 +17,7 @@ const CLOSE_DELAY = 110;
 function readTerm(el: HTMLElement): Active["term"] | null {
   const kind = el.dataset.term;
   const id = el.dataset.termId ?? "";
+  if (kind === "prior") return { kind };
   if (kind === "symptom" && isSymptomId(id)) return { kind, id };
   if (kind === "disease" && isDiseaseId(id)) return { kind, id };
   return null;
@@ -179,7 +181,13 @@ export function HintHost() {
                 style={{ transformOrigin: ORIGIN[side] ?? "center" }}
                 className="relative w-[320px] max-w-[calc(100vw-24px)] rounded-card border border-line bg-white p-4 text-base text-ink shadow-pop"
               >
-                {shown.term.kind === "symptom" ? <SymptomCard id={shown.term.id} /> : <DiseaseCard id={shown.term.id} />}
+                {shown.term.kind === "symptom" ? (
+                  <SymptomCard id={shown.term.id} />
+                ) : shown.term.kind === "disease" ? (
+                  <DiseaseCard id={shown.term.id} />
+                ) : (
+                  <PriorCard />
+                )}
                 <FloatingArrow ref={arrowRef} context={context} width={18} height={9} fill="#ffffff" stroke="#D6E6FF" strokeWidth={1} />
               </motion.div>
             )}

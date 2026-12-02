@@ -43,9 +43,9 @@ function FormulaStage({ formulas, label, animate }: { formulas: string[]; label:
   );
 }
 
-/** KaTeX formulas rendered immediately visible, with a Replay button for the term-by-term reveal. */
+/** KaTeX formulas rendered immediately visible, with auto-play on first render and a Replay button. */
 export function AnimatedFormula({ formulas, label, caption }: Props) {
-  const [run, setRun] = useState(0);
+  const [run, setRun] = useState(1); // Start at 1 to auto-play on mount
 
   return (
     <div className="rounded-card border border-line bg-white p-5 md:p-6">
