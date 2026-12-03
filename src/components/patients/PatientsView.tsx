@@ -138,12 +138,12 @@ export function PatientsView() {
       <aside className="lg:col-span-3" aria-label="Test patients">
         <Panel className="p-4 lg:sticky lg:top-28">
           <p className="px-2 text-sm font-semibold uppercase tracking-[0.12em] text-accent-ink">Test patients</p>
-          <ul className="mt-2 space-y-1.5">
+          <ul className="scroll-thin mt-2 flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1.5 lg:overflow-visible">
             {PATIENTS.map((p) => {
               const o = overviews.find((x) => x.id === p.id);
               const active = p.id === sel;
               return (
-                <li key={p.id}>
+                <li key={p.id} className="min-w-[260px] lg:min-w-0">
                   <button
                     type="button"
                     aria-pressed={active}

@@ -45,7 +45,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <Nav />
-      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[1240px] px-3 pb-24 pt-6 outline-none md:px-6">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-[1240px] px-2 pb-16 pt-4 outline-none sm:px-3 md:px-6 md:pb-24 md:pt-6"
+      >
         {children}
       </main>
       <HintHost />

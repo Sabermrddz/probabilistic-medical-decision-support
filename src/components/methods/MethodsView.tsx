@@ -42,7 +42,7 @@ export function MethodsView() {
         <p className="text-sm font-bold uppercase tracking-[0.12em] text-accent-ink">Methods</p>
         <h1 className="mt-1 max-w-[20ch] text-[clamp(2.2rem,4.6vw,3.6rem)] font-semibold">Two ways to update a belief</h1>
 
-        <div className="mt-6 grid grid-cols-2 gap-2 rounded-[16px] border border-line-strong bg-mist p-2" role="tablist" aria-label="Inference method">
+        <div className="mt-6 grid grid-cols-1 gap-2 rounded-[16px] border border-line-strong bg-mist p-2 sm:grid-cols-2" role="tablist" aria-label="Inference method">
           <button
             type="button"
             role="tab"

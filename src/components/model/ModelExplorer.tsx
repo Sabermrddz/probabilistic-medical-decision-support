@@ -96,7 +96,7 @@ export function ModelExplorer() {
         </div>
       </Panel>
 
-      <Panel className="relative left-1/2 w-[calc(100vw-24px)] max-w-[1500px] -translate-x-1/2 p-5 md:w-[calc(100vw-48px)] md:p-8">
+      <Panel className="relative p-3 sm:p-5 md:p-6 lg:left-1/2 lg:w-[calc(100vw-48px)] lg:max-w-[1500px] lg:-translate-x-1/2 lg:p-8">
         <PanelHeading eyebrow="Likelihoods" title="How often each symptom appears, by condition" />
         <p className="mb-5 mt-2 max-w-[70ch] text-base text-body">Each cell is P(symptom | condition). Darker means the symptom is more typical of that condition. The top row shows the prior.</p>
         <Heatmap />

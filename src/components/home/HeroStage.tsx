@@ -75,7 +75,7 @@ export function HeroStage() {
   };
 
   return (
-    <div className="relative h-full min-h-[440px] overflow-hidden bg-[radial-gradient(circle_at_50%_38%,#EAF4FF_0%,#F7FBFF_56%,#EAF2FF_100%)]">
+    <div className="relative h-full min-h-[360px] overflow-hidden bg-[radial-gradient(circle_at_50%_38%,#EAF4FF_0%,#F7FBFF_56%,#EAF2FF_100%)] sm:min-h-[440px] lg:min-h-[620px]">
       <div
         aria-hidden="true"
         className="absolute inset-0 opacity-50"
