@@ -134,8 +134,8 @@ export function PatientsView() {
   }
 
   return (
-    <div className="grid gap-5 lg:grid-cols-12">
-      <aside className="lg:col-span-3" aria-label="Test patients">
+    <div className="grid min-w-0 gap-5 lg:grid-cols-12">
+      <aside className="min-w-0 lg:col-span-3" aria-label="Test patients">
         <Panel className="p-4 lg:sticky lg:top-28">
           <p className="px-2 text-sm font-semibold uppercase tracking-[0.12em] text-accent-ink">Test patients</p>
           <ul className="scroll-thin mt-2 flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1.5 lg:overflow-visible">
@@ -176,7 +176,7 @@ export function PatientsView() {
         </Panel>
       </aside>
 
-      <div className="space-y-4 lg:col-span-9">
+      <div className="min-w-0 space-y-4 lg:col-span-9">
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" size="sm" icon={<ImageIcon size={18} />} iconPosition="left" loading={busy === "png"} success={done === "png"} disabled={busy !== null} onClick={() => runExport("png")}>
             {done === "png" ? "PNG saved" : "Export as PNG"}
@@ -197,7 +197,7 @@ export function PatientsView() {
           <p className="text-sm text-body">Exports include the full math breakdown.</p>
         </div>
 
-        <div ref={report} className="space-y-5 rounded-panel bg-[#F4F9FF] p-3 md:p-4">
+        <div ref={report} className="w-full min-w-0 space-y-5 overflow-hidden rounded-panel bg-[#F4F9FF] p-3 md:p-4">
           <Overview patient={patient} />
           <ResultsDashboard evidence={evidence} order={order} method={method} onMethodChange={setMethod} mathOpen={mathOpen} onMathOpenChange={setMathOpen} slug={patient.id} />
           <p className="px-2 pb-1 text-sm text-body">

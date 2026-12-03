@@ -242,3 +242,13 @@ button, a, [role="button"] {
     background-size: 28px 28px;
   }
 }
+
+/* Grid and flex containment: nested tables, cards, and canvases stay inside their viewport. */
+main,
+main [class*="grid"] > * {
+  min-width: 0;
+}
+
+main [class*="overflow-x-auto"] {
+  max-width: 100%;
+}

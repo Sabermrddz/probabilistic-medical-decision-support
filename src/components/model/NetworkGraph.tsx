@@ -137,8 +137,8 @@ export function NetworkGraph() {
   return (
     <div>
       <div className="rounded-card border border-line bg-white" role="region" aria-label="Bayesian network graph">
-        <div className="scroll-thin overflow-x-auto">
-          <div className="relative mx-auto aspect-[1100/590] w-full min-w-[860px] max-w-[1380px]">
+        <div className="scroll-thin w-full max-w-full overflow-x-auto">
+          <div className="relative mx-auto aspect-[1100/590] w-full min-w-[620px] max-w-[1380px] md:min-w-[860px]">
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" aria-hidden="true">
             <defs>
               <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
