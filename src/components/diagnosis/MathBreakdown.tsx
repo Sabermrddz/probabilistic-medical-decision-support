@@ -17,30 +17,20 @@ function MathBody({ result, onMethodChange }: { result: InferenceResult; onMetho
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-mist px-4 py-3">
         <p className="text-sm text-body">
-          <span className="font-semibold text-ink">{METHOD_LABEL[trace.method]} details:</span>{" "}
+          <span className="font-semibold text-ink">{METHOD_LABEL[trace.method]}</span>
+          {" — "}
           {bn
-            ? "6 steps — risk factors form parent CPTs, unknown factors are enumerated across population weights, and joint rows are summed out."
-            : "5 steps — known risk factors scale the prior directly, unknown factors are skipped, and symptom likelihoods multiply independently."}
+            ? "Risk factors condition disease probability, then symptom likelihoods multiply, giving final posterior."
+            : "Risk factors adjust priors, symptom likelihoods multiply, giving final posterior."}
         </p>
         {onMethodChange && <MethodToggle size="sm" value={result.method} onChange={onMethodChange} />}
       </div>
 
+      {/* Step 1: Priors with risk adjustments */}
       <Step1 trace={trace} />
-      <Step2 trace={trace} />
-      {bn ? (
-        <>
-          <Step3 trace={trace} />
-          <EnumerationStep trace={trace} n={4} />
-          <Step4 trace={trace} n={5} />
-          <Step5 rows={trace.step5} n={6} />
-        </>
-      ) : (
-        <>
-          <Step3 trace={trace} />
-          <Step4 trace={trace} n={4} />
-          <Step5 rows={trace.step5} n={5} />
-        </>
-      )}
+      
+      {/* Step 2: Final posterior (skipping all intermediate steps) */}
+      <Step5 rows={trace.step5} n={2} />
     </div>
   );
 }
