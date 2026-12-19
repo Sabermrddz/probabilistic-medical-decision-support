@@ -129,6 +129,44 @@ main:focus, main:focus-visible { outline: none; }
 
 .edge-flow { stroke-dasharray: 6 8; animation: var(--animate-flow); }
 
+/* ---------- Animated brand mark ---------- */
+.logo-mark { filter: drop-shadow(0 3px 6px rgba(37, 99, 235, 0.28)); }
+
+.logo-edge {
+  stroke-dasharray: 2.5 6.5;
+  animation: logo-flow 1.5s linear infinite;
+}
+@keyframes logo-flow { to { stroke-dashoffset: -18; } }
+
+.logo-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: logo-pulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes logo-pulse {
+  0% { transform: scale(0.75); opacity: 0.9; }
+  75%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+.logo-sheen { animation: logo-sheen 5.2s ease-in-out infinite; }
+@keyframes logo-sheen {
+  0% { transform: translateX(-16px); }
+  58%, 100% { transform: translateX(58px); }
+}
+
+.logo-word {
+  background: linear-gradient(100deg, #2563eb 0%, #4f46e5 45%, #0284c7 90%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: logo-word 7s ease-in-out infinite alternate;
+}
+@keyframes logo-word {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
 /* Same blueprint backdrop for the full-screen welcome overlay. */
 .blueprint-surface {
   background:
