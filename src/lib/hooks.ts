@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Method } from "./ids";
 import { infer, type Evidence, type InferenceResult } from "./inference";
 import { MODEL, type Model } from "./model";
@@ -24,9 +24,32 @@ export function useInference(evidence: Evidence, method: Method, model: Model = 
   return useMemo(() => infer(model, evidence, method), [model, evidence, method]);
 }
 
+const noopSubscribe = () => () => {};
+
 /** True once the component has mounted on the client. */
 export function useMounted(): boolean {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted;
+  return useSyncExternalStore(noopSubscribe, () => true, () => false);
+}
+
+const WELCOME_KEY = "medibayes:welcome";
+
+function readWelcomeSeen(): boolean {
+  try {
+    return sessionStorage.getItem(WELCOME_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/** True once the welcome overlay has been dismissed in this session. */
+export function useWelcomeSeen(): boolean {
+  return useSyncExternalStore(noopSubscribe, readWelcomeSeen, () => false);
+}
+
+export function markWelcomeSeen() {
+  try {
+    sessionStorage.setItem(WELCOME_KEY, "1");
+  } catch {
+    /* storage unavailable: the welcome simply shows again next load */
+  }
 }

@@ -4,6 +4,7 @@ import { motion, type Variants } from "framer-motion";
 import Link from "next/link";
 import { LinkButton } from "@/components/ui/Button";
 import { Panel } from "@/components/ui/Panel";
+import { useWelcomeSeen } from "@/lib/hooks";
 import { motion as tokens } from "@/lib/tokens";
 import { useApp } from "@/store/useApp";
 import { HeroStage } from "./HeroStage";
@@ -28,7 +29,9 @@ const item: Variants = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0
 const stage: Variants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: tokens.soft } };
 
 export function HomeHero() {
-	const ready = useApp((s) => s.welcomeDone);
+	const welcomeDone = useApp((s) => s.welcomeDone);
+	const seen = useWelcomeSeen();
+	const ready = welcomeDone || seen;
 	const setStep = useApp((s) => s.setStep);
 	return (
 		<motion.div variants={container} initial="hidden" animate={ready ? "show" : "hidden"}>
