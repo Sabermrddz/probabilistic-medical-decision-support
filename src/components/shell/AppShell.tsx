@@ -1,40 +1,25 @@
 "use client";
 
 import { AnimatePresence, MotionConfig } from "framer-motion";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { HintHost } from "@/components/hint/HintHost";
+import { markWelcomeSeen, useWelcomeSeen } from "@/lib/hooks";
 import { useApp } from "@/store/useApp";
 import { Nav } from "./Nav";
 import { Welcome } from "./Welcome";
 
-const SESSION_KEY = "medibayes:welcome";
-
 export function AppShell({ children }: { children: ReactNode }) {
+  const seen = useWelcomeSeen();
   const [welcome, setWelcome] = useState(true);
   const setWelcomeDone = useApp((s) => s.setWelcomeDone);
 
-  useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(SESSION_KEY) === "1";
-    } catch {
-      seen = false;
-    }
-    if (seen) {
-      setWelcome(false);
-      setWelcomeDone();
-    }
-  }, [setWelcomeDone]);
-
   const enter = useCallback(() => {
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      /* storage unavailable: the welcome simply shows again next load */
-    }
+    markWelcomeSeen();
     setWelcomeDone();
     setWelcome(false);
   }, [setWelcomeDone]);
+
+  const showWelcome = welcome && !seen;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -59,7 +44,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           document.getElementById("main")?.focus({ preventScroll: true });
         }}
       >
-        {welcome && <Welcome key="welcome" onEnter={enter} />}
+        {showWelcome && <Welcome key="welcome" onEnter={enter} />}
       </AnimatePresence>
     </MotionConfig>
   );

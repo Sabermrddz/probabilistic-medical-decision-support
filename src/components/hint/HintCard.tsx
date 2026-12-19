@@ -10,7 +10,7 @@ export function PriorCard() {
   return (
     <div className="text-base leading-6 text-body">
       <p className="mb-2 font-display text-xl font-semibold text-ink">Prior probability</p>
-      <p>The model's starting probability for a condition, before using this patient's profile facts or symptoms.</p>
+      <p>The model’s starting probability for a condition, before using this patient’s profile facts or symptoms.</p>
     </div>
   );
 }

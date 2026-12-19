@@ -33,7 +33,13 @@ export function NodePopover({ anchor, open, onClose, title, children }: Props) {
       {open && anchor && (
         <FloatingPortal>
           <FloatingFocusManager context={context} modal={false} initialFocus={-1} returnFocus>
-            <div ref={refs.setFloating} style={{ ...floatingStyles, zIndex: 70 }} {...getFloatingProps()}>
+            <div
+              ref={(node) => {
+                refs.setFloating(node);
+              }}
+              style={{ ...floatingStyles, zIndex: 70 }}
+              {...getFloatingProps()}
+            >
               <motion.div
                 initial={{ opacity: 0, scale: 0.94, y: 6 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}

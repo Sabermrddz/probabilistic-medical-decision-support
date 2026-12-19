@@ -23,6 +23,16 @@ function readTerm(el: HTMLElement): Active["term"] | null {
   return null;
 }
 
+function setHintOpen(el: HTMLElement, open: boolean) {
+  if (open) {
+    el.setAttribute("aria-describedby", HINT_ID);
+    el.dataset.open = "true";
+  } else {
+    el.removeAttribute("aria-describedby");
+    delete el.dataset.open;
+  }
+}
+
 const ORIGIN: Record<string, string> = {
   top: "bottom center",
   bottom: "top center",
@@ -37,7 +47,7 @@ const ORIGIN: Record<string, string> = {
 export function HintHost() {
   const [shown, setShown] = useState<Active | null>(null);
   const [open, setOpen] = useState(false);
-  const arrowRef = useRef<SVGSVGElement>(null);
+  const [arrowEl, setArrowEl] = useState<SVGSVGElement | null>(null);
   const openTimer = useRef<number | undefined>(undefined);
   const closeTimer = useRef<number | undefined>(undefined);
   const openRef = useRef(false);
@@ -47,7 +57,7 @@ export function HintHost() {
     open,
     elements: { reference: shown?.el ?? null },
     placement: "top",
-    middleware: [offset(12), flip({ padding: 12 }), shift({ padding: 12 }), arrow({ element: arrowRef })],
+    middleware: [offset(12), flip({ padding: 12 }), shift({ padding: 12 }), arrow({ element: arrowEl })],
     whileElementsMounted: autoUpdate,
   });
 
@@ -145,16 +155,15 @@ export function HintHost() {
 
   // aria-describedby + open marker on the active term; close if the term leaves the DOM.
   useEffect(() => {
-    const el = shown?.el;
-    if (!open || !el) return;
-    el.setAttribute("aria-describedby", HINT_ID);
-    el.dataset.open = "true";
+    if (!open) return;
+    const el = shownRef.current?.el;
+    if (!el) return;
+    setHintOpen(el, true);
     const watch = window.setInterval(() => {
       if (!el.isConnected) doClose();
     }, 400);
     return () => {
-      el.removeAttribute("aria-describedby");
-      delete el.dataset.open;
+      setHintOpen(el, false);
       window.clearInterval(watch);
     };
   }, [open, shown, doClose]);
@@ -165,7 +174,9 @@ export function HintHost() {
     <FloatingPortal>
       {shown && (
         <div
-          ref={refs.setFloating}
+          ref={(node) => {
+            refs.setFloating(node);
+          }}
           data-hint-card
           style={{ ...floatingStyles, zIndex: 90, pointerEvents: open ? "auto" : "none" }}
         >
@@ -188,7 +199,7 @@ export function HintHost() {
                 ) : (
                   <PriorCard />
                 )}
-                <FloatingArrow ref={arrowRef} context={context} width={18} height={9} fill="#ffffff" stroke="#D6E6FF" strokeWidth={1} />
+                <FloatingArrow ref={setArrowEl} context={context} width={18} height={9} fill="#ffffff" stroke="#D6E6FF" strokeWidth={1} />
               </motion.div>
             )}
           </AnimatePresence>

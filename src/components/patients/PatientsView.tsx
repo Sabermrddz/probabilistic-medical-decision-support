@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ResultsDashboard } from "@/components/diagnosis/ResultsDashboard";
 import { DiseaseHint, SymptomHint } from "@/components/hint/TermHint";
 import { ArrowRight, FileIcon, ImageIcon } from "@/components/icons";
@@ -21,6 +21,13 @@ import { useApp } from "@/store/useApp";
 function toEvidence(p: TestPatient): Evidence {
   return { symptoms: { ...emptyEvidence(), ...p.symptoms }, profile: p.profile };
 }
+
+const subscribeHash = (onChange: () => void) => {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+};
+const readHash = () => window.location.hash.slice(1);
+const serverHash = () => "";
 
 function Overview({ patient }: { patient: TestPatient }) {
   const stateLabel = (f: (typeof RISK_FACTOR_IDS)[number]) => {
@@ -82,17 +89,14 @@ function Overview({ patient }: { patient: TestPatient }) {
 export function PatientsView() {
   const router = useRouter();
   const loadCase = useApp((s) => s.loadCase);
-  const [sel, setSel] = useState<PatientId>("classic");
+  const hash = useSyncExternalStore(subscribeHash, readHash, serverHash);
+  const [chosen, setChosen] = useState<PatientId | null>(null);
+  const sel: PatientId = chosen ?? (isPatientId(hash) ? hash : "classic");
   const [method, setMethod] = useState<Method>("naive-bayes");
   const [mathOpen, setMathOpen] = useState(false);
   const [busy, setBusy] = useState<"png" | "pdf" | null>(null);
   const [done, setDone] = useState<"png" | "pdf" | null>(null);
   const report = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const h = window.location.hash.slice(1);
-    if (isPatientId(h)) setSel(h);
-  }, []);
 
   const patient = PATIENTS.find((p) => p.id === sel) ?? PATIENTS[0];
   const evidence = useMemo(() => toEvidence(patient), [patient]);
@@ -109,7 +113,7 @@ export function PatientsView() {
   );
 
   function choose(id: PatientId) {
-    setSel(id);
+    setChosen(id);
     setMathOpen(false);
     window.history.replaceState(null, "", `#${id}`);
   }
