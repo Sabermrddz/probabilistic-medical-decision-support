@@ -22,12 +22,14 @@ export function Nav() {
 			<div className="mx-auto flex max-w-[1240px] flex-col gap-1 rounded-[18px] border border-line bg-white/95 px-2 py-1.5 shadow-card backdrop-blur-md sm:px-3 md:flex-row md:items-center md:justify-between md:rounded-panel md:px-4 md:py-2">
 				<Link
 					href="/"
-					className="flex items-center gap-2 rounded-control px-1.5 py-1 outline-none focus-visible:outline-[3px] focus-visible:outline-accent/60 sm:gap-3 sm:px-2"
+					className="group flex items-center gap-2 rounded-control px-1.5 py-1 outline-none focus-visible:outline-[3px] focus-visible:outline-accent/60 sm:gap-3 sm:px-2"
 					aria-label="MedBayes home"
 				>
-					<LogoMark size={32} />
+					<span className="inline-flex transition-transform duration-500 ease-out group-hover:-rotate-3 group-hover:scale-105 group-focus-visible:-rotate-3 group-focus-visible:scale-105">
+						<LogoMark size={32} />
+					</span>
 					<span className="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-						Med<span className="text-accent">Bayes</span>
+						Med<span className="logo-word">Bayes</span>
 					</span>
 				</Link>
 				<nav

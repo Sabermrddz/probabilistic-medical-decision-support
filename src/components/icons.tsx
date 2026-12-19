@@ -79,12 +79,84 @@ export function SystemIcon({ system, ...p }: IconProps & { system: BodySystemId 
 // ---- Brand ------------------------------------------------------------------------------------------------
 export function LogoMark({ size = 32 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <rect x="1" y="1" width="30" height="30" rx="9" fill="#2563EB" />
-      <path d="M10 10.5 16 21M22 10.5 16 21" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" opacity=".9" />
-      <circle cx="10" cy="10" r="3" fill="#fff" />
-      <circle cx="22" cy="10" r="3" fill="#BFDBFE" />
-      <circle cx="16" cy="22" r="3.6" fill="#fff" stroke="#1E3A8A" strokeWidth="1.4" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 40 40"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+      className="logo-mark"
+    >
+      <defs>
+        <linearGradient id="mb-logo-tile" x1="4" y1="2" x2="36" y2="39" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#60A5FA" />
+          <stop offset=".48" stopColor="#2563EB" />
+          <stop offset="1" stopColor="#1E40AF" />
+        </linearGradient>
+        <linearGradient id="mb-logo-edge" x1="12" y1="14" x2="20" y2="27" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#DBEAFE" />
+          <stop offset="1" stopColor="#93C5FD" />
+        </linearGradient>
+        <linearGradient id="mb-logo-sheen" x1="0" y1="0" x2="1" y2="0">
+          <stop stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset=".5" stopColor="#FFFFFF" stopOpacity=".5" />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+        </linearGradient>
+        <radialGradient id="mb-logo-glow" cx="0" cy="0" r="1" gradientTransform="translate(20 26.5) scale(7.5)">
+          <stop stopColor="#BFDBFE" stopOpacity=".75" />
+          <stop offset="1" stopColor="#BFDBFE" stopOpacity="0" />
+        </radialGradient>
+        <clipPath id="mb-logo-clip">
+          <rect x="1" y="1" width="38" height="38" rx="12" />
+        </clipPath>
+      </defs>
+
+      <rect x="1" y="1" width="38" height="38" rx="12" fill="url(#mb-logo-tile)" />
+      <rect
+        x="1.6"
+        y="1.6"
+        width="36.8"
+        height="36.8"
+        rx="11.4"
+        stroke="#FFFFFF"
+        strokeOpacity=".18"
+        strokeWidth="1.2"
+      />
+
+      <g clipPath="url(#mb-logo-clip)">
+        <g transform="skewX(-18)">
+          <rect className="logo-sheen" x="-12" y="0" width="9" height="40" fill="url(#mb-logo-sheen)" />
+        </g>
+        <circle cx="20" cy="20" r="14" stroke="#FFFFFF" strokeOpacity=".1" />
+        <circle cx="20" cy="26.5" r="7.5" fill="url(#mb-logo-glow)" />
+      </g>
+
+      <g stroke="url(#mb-logo-edge)" strokeWidth="1.8" strokeLinecap="round">
+        <path d="M14.15 16.74 17.94 23.07" />
+        <path d="M25.85 16.74 22.06 23.07" />
+      </g>
+      <g stroke="#FFFFFF" strokeOpacity=".9" strokeWidth="1.4" strokeLinecap="round">
+        <path className="logo-edge" d="M14.15 16.74 17.94 23.07" />
+        <path className="logo-edge" style={{ animationDelay: ".55s" }} d="M25.85 16.74 22.06 23.07" />
+      </g>
+
+      <circle
+        className="logo-pulse"
+        cx="20"
+        cy="26.5"
+        r="4.6"
+        stroke="#DBEAFE"
+        strokeOpacity=".8"
+        strokeWidth="1"
+      />
+
+      <circle cx="12.5" cy="14" r="3.2" fill="#F8FBFF" />
+      <circle cx="27.5" cy="14" r="3.2" fill="#F8FBFF" />
+      <circle cx="12.5" cy="14" r="1.1" fill="#93C5FD" />
+      <circle cx="27.5" cy="14" r="1.1" fill="#93C5FD" />
+      <circle cx="20" cy="26.5" r="4" fill="#FFFFFF" />
+      <circle cx="20" cy="26.5" r="1.8" fill="#2563EB" />
     </svg>
   );
 }
